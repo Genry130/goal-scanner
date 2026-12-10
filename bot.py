@@ -44,7 +44,7 @@ def check_matches():
         goals_h = m["goals"]["home"]
         goals_a = m["goals"]["away"]
 
-        if elapsed and 18 <= elapsed <= 27 and goals_h == 0 and goals_a == 0 and match_id not in sent_matches:
+        if elapsed and 17 <= elapsed <= 28 and goals_h == 0 and goals_a == 0 and match_id not in sent_matches:
             try:
                 stats_url = "https://" + f"v3.football.api-sports.io/fixtures/statistics?fixture={match_id}"
                 stats_res = requests.get(stats_url, headers=HEADERS, timeout=15).json()
