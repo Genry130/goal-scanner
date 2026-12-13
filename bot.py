@@ -1,13 +1,12 @@
-import os
+ import os
 import json
 import requests
 
 TG_TOKEN = os.environ["TG_TOKEN"]
 TG_CHAT_ID = os.environ["TG_CHAT_ID"]
-API_FOOTBALL_KEY = os.environ["API_FOOTBALL_KEY"]
 
-HEADERS = {"x-apisports-key": API_FOOTBALL_KEY}
 STATE_FILE = "sent_matches.json"
+ESPN_HOST = "".join(["site.api.", "espn", ".com"])
 
 def load_sent():
     if os.path.exists(STATE_FILE):
@@ -23,73 +22,130 @@ def save_sent(sent_set):
         json.dump(list(sent_set)[-200:], f)
 
 def send_telegram(text):
-    url = "https://" + "api.telegram.org/bot" + TG_TOKEN + "/sendMessage"
-    requests.post(url, json={"chat_id": TG_CHAT_ID, "text": text, "parse_mode": "HTML"}, timeout=15)
+    try:
+        url = "https://" + "api.telegram.org/bot" + TG_TOKEN + "/sendMessage"
+        requests.post(url, json={"chat_id": TG_CHAT_ID, "text": text, "parse_mode": "HTML"}, timeout=15)
+    except Exception as e:
+        print("Ошибка отправки:", e)
+
+def get_stat_val(competitor, stat_names):
+    for s in competitor.get("statistics", []):
+        if s.get("name") in stat_names:
+            try:
+                return int(float(s.get("displayValue", 0)))
+            except Exception:
+                return 0
+    return 0
+
+def american_to_decimal(am_odd):
+    try:
+        val = float(am_odd)
+        if val > 0:
+            return round(1 + val / 100, 2)
+        elif val < 0:
+            return round(1 + 100 / abs(val), 2)
+    except Exception:
+        pass
+    return None
+
+def parse_prematch_odds(comp):
+    odds_list = comp.get("odds", [])
+    if not odds_list:
+        return None, ""
+    
+    od = odds_list[0]
+    total_line = od.get("overUnder")
+    
+    ml = od.get("moneyline", {})
+    h_dec = american_to_decimal(ml.get("home", {}).get("open", {}).get("odds"))
+    d_dec = american_to_decimal(ml.get("draw", {}).get("open", {}).get("odds"))
+    a_dec = american_to_decimal(ml.get("away", {}).get("open", {}).get("odds"))
+
+    parts = []
+    if total_line:
+        parts.append(f"Тотал линии: <b>{total_line}</b>")
+    if h_dec and d_dec and a_dec:
+        parts.append(f"Кэфы (П1/Х/П2): <b>{h_dec} / {d_dec} / {a_dec}</b>")
+    
+    odds_text = "\n📊 " + " | ".join(parts) if parts else ""
+    return total_line, odds_text
 
 def check_matches():
     sent_matches = load_sent()
     try:
-        api_url = "https://" + "v3.football.api-sports.io/fixtures?live=all"
-        res = requests.get(api_url, headers=HEADERS, timeout=15).json()
-        matches = res.get("response", [])
-    except Exception as e:
-        print("Ошибка получения матчей:", e)
+        url = f"https://{ESPN_HOST}/apis/site/v2/sports/soccer/all/scoreboard"
+        res = requests.get(url, timeout=15)
+        if res.status_code != 200:
+            return
+        events = res.json().get("events", [])
+    except Exception:
         return
 
     updated = False
-    for m in matches:
-        fixture = m["fixture"]
-        match_id = fixture["id"]
-        elapsed = fixture["status"]["elapsed"]
-        goals_h = m["goals"]["home"]
-        goals_a = m["goals"]["away"]
+    for ev in events:
+        event_id = ev.get("id")
+        if not event_id or event_id in sent_matches:
+            continue
 
-        if elapsed and 17 <= elapsed <= 28 and goals_h == 0 and goals_a == 0 and match_id not in sent_matches:
-            try:
-                stats_url = "https://" + f"v3.football.api-sports.io/fixtures/statistics?fixture={match_id}"
-                stats_res = requests.get(stats_url, headers=HEADERS, timeout=15).json()
-                stats_data = stats_res.get("response", [])
-            except Exception:
-                continue
+        status = ev.get("status", {})
+        state = status.get("type", {}).get("state", "")
+        period = status.get("period", 0)
+        clock_sec = status.get("clock", 0)
 
-            if len(stats_data) < 2:
-                continue
+        if state != "in" or period != 1:
+            continue
 
-            shots_on_target = 0
-            total_shots = 0
-            corners = 0
-            red_cards = 0
+        elapsed = int(clock_sec // 60) + 1
+        if not (16 <= elapsed <= 30):
+            continue
 
-            for team_stats in stats_data:
-                for item in team_stats.get("statistics", []):
-                    t = item["type"]
-                    v = item["value"] or 0
-                    if t == "Shots on Goal":
-                        shots_on_target += int(v)
-                    elif t == "Total Shots":
-                        total_shots += int(v)
-                    elif t == "Corner Kicks":
-                        corners += int(v)
-                    elif t == "Red Cards":
-                        red_cards += int(v)
+        comps = ev.get("competitions", [])
+        if not comps:
+            continue
+        comp = comps[0]
 
-            if shots_on_target >= 2 and total_shots >= 5 and corners >= 2 and red_cards == 0:
-                sent_matches.add(match_id)
-                updated = True
-                league = f"{m['league']['country']} · {m['league']['name']}"
-                teams = f"{m['teams']['home']['name']} — {m['teams']['away']['name']}"
-                msg = (
-                    f"⚽️ <b>Сигнал на гол в 1-м тайме (0:0)</b>\n"
-                    f"🏆 {league}\n"
-                    f"🔥 <b>{teams}</b>\n"
-                    f"⏱ Минута: <b>{elapsed}'</b>\n"
-                    f"🎯 В створ: <b>{shots_on_target}</b> | Всего ударов: <b>{total_shots}</b>\n"
-                    f"🚩 Угловые: <b>{corners}</b>"
-                )
-                send_telegram(msg)
+        total_line, odds_text = parse_prematch_odds(comp)
+        if total_line is not None and float(total_line) < 2.5:
+            continue
+
+        competitors = comp.get("competitors", [])
+        if len(competitors) < 2:
+            continue
+
+        home = competitors[0] if competitors[0].get("homeAway") == "home" else competitors[1]
+        away = competitors[1] if competitors[0].get("homeAway") == "home" else competitors[0]
+
+        goals_h = int(home.get("score", 0) or 0)
+        goals_a = int(away.get("score", 0) or 0)
+        if goals_h != 0 or goals_a != 0:
+            continue
+
+        shots_on_target = get_stat_val(home, ["shotsOnTarget"]) + get_stat_val(away, ["shotsOnTarget"])
+        total_shots = get_stat_val(home, ["totalShots"]) + get_stat_val(away, ["totalShots"])
+        corners = get_stat_val(home, ["wonCorners"]) + get_stat_val(away, ["wonCorners"])
+        red_cards = get_stat_val(home, ["redCards"]) + get_stat_val(away, ["redCards"])
+
+        if shots_on_target >= 3 and total_shots >= 5 and red_cards == 0:
+            sent_matches.add(event_id)
+            updated = True
+            league_name = ev.get("season", {}).get("slug", "Футбол").replace("-", " ").title()
+            home_name = home.get("team", {}).get("displayName", "Хозяева")
+            away_name = away.get("team", {}).get("displayName", "Гости")
+
+            msg = (
+                f"⚽️ <b>Сигнал на гол в 1-м тайме (0:0)</b>\n"
+                f"🏆 {league_name}\n"
+                f"🔥 <b>{home_name} — {away_name}</b>\n"
+                f"⏱ Минута: <b>{elapsed}'</b>\n"
+                f"🎯 В створ: <b>{shots_on_target}</b> | Всего ударов: <b>{total_shots}</b>\n"
+                f"🚩 Угловые: <b>{corners}</b>"
+                f"{odds_text}"
+            )
+            send_telegram(msg)
 
     if updated:
         save_sent(sent_matches)
 
 if __name__ == "__main__":
     check_matches()
+
