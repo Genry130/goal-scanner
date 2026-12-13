@@ -130,7 +130,7 @@ def check_matches():
         corners = get_stat_val(home, ["wonCorners"]) + get_stat_val(away, ["wonCorners"])
         red_cards = get_stat_val(home, ["redCards"]) + get_stat_val(away, ["redCards"])
 
-        if shots_on_target >= 1 and total_shots >= 3 and red_cards == 0:
+        if shots_on_target >= 0 and total_shots >= 0 and red_cards == 0:
             sent_matches.add(event_id)
             updated = True
             league_name = (ev.get("season") or {}).get("slug", "Футбол").replace("-", " ").title()
