@@ -101,7 +101,7 @@ def check_matches():
             continue
 
         elapsed = int(clock_sec // 60) + 1
-        if not (16 <= elapsed <= 30):
+        if not (1<= elapsed <= 30):
             continue
 
         comps = ev.get("competitions") or []
