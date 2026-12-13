@@ -68,10 +68,10 @@
       "match": "Napoli — AC Milan"
     },
     "401882769": {
-      "status": "pending",
+      "status": "win",
       "match": "Real Madrid — Osasuna"
     }
   },
-  "wins": 0,
+  "wins": 1,
   "losses": 0
 }
