@@ -243,7 +243,7 @@ def check_matches():
 
         activity_index = round((total_shots + corners) / max(elapsed, 1), 2)
 
-        if shots_on_target >= 1 and activity_index >= 0.45 and red_cards == 0:
+        if shots_on_target >= 1 and activity_index >= 0.35 and red_cards == 0:
             league_name = (ev.get("season") or {}).get("slug", "Unknown League")
             home_name = (home.get("team") or {}).get("displayName", "Home")
             away_name = (away.get("team") or {}).get("displayName", "Away")
