@@ -64,7 +64,7 @@
       "status": "old"
     },
     "401875028": {
-      "status": "pending",
+      "status": "loss",
       "match": "Napoli — AC Milan"
     },
     "401882769": {
@@ -73,5 +73,5 @@
     }
   },
   "wins": 1,
-  "losses": 0
+  "losses": 1
 }
