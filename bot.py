@@ -8,6 +8,7 @@ TG_CHAT_ID = os.environ["TG_CHAT_ID"]
 STATE_FILE = "sent_matches.json"
 ESPN_HOST = "".join(["site.api.", "espn", ".com"])
 
+
 def load_sent():
     if os.path.exists(STATE_FILE):
         try:
@@ -17,16 +18,23 @@ def load_sent():
             return set()
     return set()
 
+
 def save_sent(sent_set):
     with open(STATE_FILE, "w") as f:
         json.dump(list(sent_set)[-200:], f)
 
+
 def send_telegram(text):
     try:
-        url = "https://" + "api.telegram.org/bot" + TG_TOKEN + "/sendMessage"
-        requests.post(url, json={"chat_id": TG_CHAT_ID, "text": text, "parse_mode": "HTML"}, timeout=15)
+        url = f"https://telegram.org{TG_TOKEN}/sendMessage"
+        requests.post(
+            url,
+            json={"chat_id": TG_CHAT_ID, "text": text, "parse_mode": "HTML"},
+            timeout=10,
+        )
     except Exception as e:
         print("Ошибка отправки:", e)
+
 
 def get_stat_val(competitor, stat_names):
     for s in competitor.get("statistics", []):
@@ -36,6 +44,7 @@ def get_stat_val(competitor, stat_names):
             except Exception:
                 return 0
     return 0
+
 
 def american_to_decimal(am_odd):
     try:
@@ -48,30 +57,32 @@ def american_to_decimal(am_odd):
         pass
     return None
 
+
 def parse_prematch_odds(comp):
     try:
         odds_list = comp.get("odds") or []
         if not odds_list or not isinstance(odds_list[0], dict):
             return None, ""
-        
+
         od = odds_list[0]
         total_line = od.get("overUnder")
-        
+
         ml = od.get("moneyline") or {}
-        h_dec = american_to_decimal((ml.get("home") or {}).get("open", {}).get("odds"))
-        d_dec = american_to_decimal((ml.get("draw") or {}).get("open", {}).get("odds"))
-        a_dec = american_to_decimal((ml.get("away") or {}).get("open", {}).get("odds"))
+        h_dec = american_to_decimal((ml.get("home") or {}).get("close", {}).get("odds"))
+        d_dec = american_to_decimal((ml.get("draw") or {}).get("close", {}).get("odds"))
+        a_dec = american_to_decimal((ml.get("away") or {}).get("close", {}).get("odds"))
 
         parts = []
         if total_line:
             parts.append(f"Тотал линии: <b>{total_line}</b>")
         if h_dec and d_dec and a_dec:
             parts.append(f"Кэфы (П1/Х/П2): <b>{h_dec} / {d_dec} / {a_dec}</b>")
-        
+
         odds_text = "\n📊 " + " | ".join(parts) if parts else ""
         return total_line, odds_text
     except Exception:
         return None, ""
+
 
 def check_matches():
     sent_matches = load_sent()
@@ -88,6 +99,7 @@ def check_matches():
     for ev in events:
         if not isinstance(ev, dict):
             continue
+
         event_id = ev.get("id")
         if not event_id or event_id in sent_matches:
             continue
@@ -97,21 +109,18 @@ def check_matches():
         period = status.get("period", 0)
         clock_sec = status.get("clock", 0)
 
+        # Проверяем 1-й тайм и интервал с 16-й по 30-ю минуту
         if state != "in" or period != 1:
             continue
 
-        elapsed = int(clock_sec // 60) + 1
-        if not (16<= elapsed <= 30):
+        elapsed = int(clock_sec // 60)
+        if not (16 <= elapsed <= 30):
             continue
 
-        comps = ev.get("competitions") or []
-        if not comps or not isinstance(comps[0], dict):
+        competitions = ev.get("competitions") or []
+        if not competitions or not isinstance(competitions[0], dict):
             continue
-        comp = comps[0]
-
-        total_line, odds_text = parse_prematch_odds(comp)
-        
-            
+        comp = competitions[0]
 
         competitors = comp.get("competitors") or []
         if len(competitors) < 2:
@@ -128,22 +137,39 @@ def check_matches():
         shots_on_target = get_stat_val(home, ["shotsOnTarget"]) + get_stat_val(away, ["shotsOnTarget"])
         total_shots = get_stat_val(home, ["totalShots"]) + get_stat_val(away, ["totalShots"])
         corners = get_stat_val(home, ["wonCorners"]) + get_stat_val(away, ["wonCorners"])
-        red_cards = get_stat_val(home, ["redCards"]) + get_stat_val(away, ["redCards"])
 
-        if shots_on_target >= 1 and total_shots >= 5 and red_cards == 0:
+        # 1. Проверка красных карточек по статистике
+        red_cards = get_stat_val(home, ["redCards", "redCard"]) + get_stat_val(away, ["redCards", "redCard"])
+
+        # 2. Дополнительная проверка по событиям матча (details) — ловит прямые и 2-е жёлтые
+        for detail in comp.get("details") or []:
+            if isinstance(detail, dict):
+                if detail.get("redCard") is True:
+                    red_cards += 1
+                d_type = (detail.get("type") or {}).get("text", "").lower()
+                if "red card" in d_type:
+                    red_cards += 1
+
+        # Расчёт индекса активности (темп игры: удары + угловые в минуту)
+        activity_index = round((total_shots + corners) / max(elapsed, 1), 2)
+
+        # Новое условие: минимум 1 удар в створ, индекс активности >= 0.45 и 0 красных
+        if shots_on_target >= 1 and activity_index >= 0.45 and red_cards == 0:
             sent_matches.add(event_id)
             updated = True
-            league_name = (ev.get("season") or {}).get("slug", "Футбол").replace("-", " ").title()
-            home_name = (home.get("team") or {}).get("displayName", "Хозяева")
-            away_name = (away.get("team") or {}).get("displayName", "Гости")
+
+            league_name = (ev.get("season") or {}).get("slug", "Unknown League")
+            home_name = (home.get("team") or {}).get("displayName", "Home")
+            away_name = (away.get("team") or {}).get("displayName", "Away")
+            _, odds_text = parse_prematch_odds(comp)
 
             msg = (
-                f"⚽️ <b>Сигнал на гол в 1-м тайме (0:0)</b>\n"
+                f"⚽ <b>Сигнал на гол в 1-м тайме (0:0)</b>\n"
                 f"🏆 {league_name}\n"
                 f"🔥 <b>{home_name} — {away_name}</b>\n"
                 f"⏱ Минута: <b>{elapsed}'</b>\n"
                 f"🎯 В створ: <b>{shots_on_target}</b> | Всего ударов: <b>{total_shots}</b>\n"
-                f"🚩 Угловые: <b>{corners}</b>"
+                f"🚩 Угловые: <b>{corners}</b> | ⚡ Индекс: <b>{activity_index}</b>"
                 f"{odds_text}"
             )
             send_telegram(msg)
@@ -151,5 +177,9 @@ def check_matches():
     if updated:
         save_sent(sent_matches)
 
+
 if __name__ == "__main__":
     check_matches()
+
+
+    
