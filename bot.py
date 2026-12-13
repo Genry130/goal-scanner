@@ -30,7 +30,7 @@ def send_telegram(text):
 
 def get_stat_val(competitor, stat_names):
     for s in competitor.get("statistics", []):
-        if s.get("name") in stat_names:
+        if isinstance(s, dict) and s.get("name") in stat_names:
             try:
                 return int(float(s.get("displayValue", 0)))
             except Exception:
@@ -49,26 +49,29 @@ def american_to_decimal(am_odd):
     return None
 
 def parse_prematch_odds(comp):
-    odds_list = comp.get("odds", [])
-    if not odds_list:
-        return None, ""
-    
-    od = odds_list[0]
-    total_line = od.get("overUnder")
-    
-    ml = od.get("moneyline", {})
-    h_dec = american_to_decimal(ml.get("home", {}).get("open", {}).get("odds"))
-    d_dec = american_to_decimal(ml.get("draw", {}).get("open", {}).get("odds"))
-    a_dec = american_to_decimal(ml.get("away", {}).get("open", {}).get("odds"))
+    try:
+        odds_list = comp.get("odds") or []
+        if not odds_list or not isinstance(odds_list[0], dict):
+            return None, ""
+        
+        od = odds_list[0]
+        total_line = od.get("overUnder")
+        
+        ml = od.get("moneyline") or {}
+        h_dec = american_to_decimal((ml.get("home") or {}).get("open", {}).get("odds"))
+        d_dec = american_to_decimal((ml.get("draw") or {}).get("open", {}).get("odds"))
+        a_dec = american_to_decimal((ml.get("away") or {}).get("open", {}).get("odds"))
 
-    parts = []
-    if total_line:
-        parts.append(f"Тотал линии: <b>{total_line}</b>")
-    if h_dec and d_dec and a_dec:
-        parts.append(f"Кэфы (П1/Х/П2): <b>{h_dec} / {d_dec} / {a_dec}</b>")
-    
-    odds_text = "\n📊 " + " | ".join(parts) if parts else ""
-    return total_line, odds_text
+        parts = []
+        if total_line:
+            parts.append(f"Тотал линии: <b>{total_line}</b>")
+        if h_dec and d_dec and a_dec:
+            parts.append(f"Кэфы (П1/Х/П2): <b>{h_dec} / {d_dec} / {a_dec}</b>")
+        
+        odds_text = "\n📊 " + " | ".join(parts) if parts else ""
+        return total_line, odds_text
+    except Exception:
+        return None, ""
 
 def check_matches():
     sent_matches = load_sent()
@@ -77,18 +80,20 @@ def check_matches():
         res = requests.get(url, timeout=15)
         if res.status_code != 200:
             return
-        events = res.json().get("events", [])
+        events = res.json().get("events") or []
     except Exception:
         return
 
     updated = False
     for ev in events:
+        if not isinstance(ev, dict):
+            continue
         event_id = ev.get("id")
         if not event_id or event_id in sent_matches:
             continue
 
-        status = ev.get("status", {})
-        state = status.get("type", {}).get("state", "")
+        status = ev.get("status") or {}
+        state = (status.get("type") or {}).get("state", "")
         period = status.get("period", 0)
         clock_sec = status.get("clock", 0)
 
@@ -99,8 +104,8 @@ def check_matches():
         if not (16 <= elapsed <= 30):
             continue
 
-        comps = ev.get("competitions", [])
-        if not comps:
+        comps = ev.get("competitions") or []
+        if not comps or not isinstance(comps[0], dict):
             continue
         comp = comps[0]
 
@@ -108,7 +113,7 @@ def check_matches():
         if total_line is not None and float(total_line) < 2.5:
             continue
 
-        competitors = comp.get("competitors", [])
+        competitors = comp.get("competitors") or []
         if len(competitors) < 2:
             continue
 
@@ -128,9 +133,9 @@ def check_matches():
         if shots_on_target >= 3 and total_shots >= 5 and red_cards == 0:
             sent_matches.add(event_id)
             updated = True
-            league_name = ev.get("season", {}).get("slug", "Футбол").replace("-", " ").title()
-            home_name = home.get("team", {}).get("displayName", "Хозяева")
-            away_name = away.get("team", {}).get("displayName", "Гости")
+            league_name = (ev.get("season") or {}).get("slug", "Футбол").replace("-", " ").title()
+            home_name = (home.get("team") or {}).get("displayName", "Хозяева")
+            away_name = (away.get("team") or {}).get("displayName", "Гости")
 
             msg = (
                 f"⚽️ <b>Сигнал на гол в 1-м тайме (0:0)</b>\n"
@@ -148,4 +153,3 @@ def check_matches():
 
 if __name__ == "__main__":
     check_matches()
-
