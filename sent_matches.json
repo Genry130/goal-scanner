@@ -76,10 +76,10 @@
       "match": "Guadalajara — Cruz Azul"
     },
     "401875032": {
-      "status": "pending",
+      "status": "win",
       "match": "Atalanta — Genoa"
     }
   },
-  "wins": 1,
+  "wins": 2,
   "losses": 2
 }
