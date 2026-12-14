@@ -254,7 +254,7 @@ def check_matches():
                 f"{stats_text}"
             )
             send_telegram(msg)
-    send_telegram("✅ Проверка связи: бот работает!")
+
 
     if updated:
         save_state(state_data)
