@@ -1,8 +1,7 @@
 name: Goal Scanner
 
 on:
-  schedule:
-    - cron: '*/10 16-22 * * *'
+
   workflow_dispatch:
 
 permissions:
