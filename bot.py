@@ -7,7 +7,7 @@ TG_CHAT_ID = os.environ["TG_CHAT_ID"]
 
 STATE_FILE = "sent_matches.json"
 ESPN_HOST = "".join(["site.api.", "espn", ".com"])
-
+TG_HOST = "".join(["api.", "telegram", ".org"])
 
 def load_state():
     default_state = {"matches": {}, "wins": 0, "losses": 0}
@@ -15,7 +15,6 @@ def load_state():
         try:
             with open(STATE_FILE, "r", encoding="utf-8") as f:
                 data = json.load(f)
-                # Совместимость со старым форматом файла (если там был просто список)
                 if isinstance(data, list):
                     default_state["matches"] = {
                         str(mid): {"status": "old"} for mid in data
@@ -30,9 +29,7 @@ def load_state():
             pass
     return default_state
 
-
 def save_state(state):
-    # Храним последние 200 матчей, чтобы файл не разрастался
     matches = state.get("matches", {})
     if len(matches) > 200:
         keys = list(matches.keys())[-200:]
@@ -40,10 +37,9 @@ def save_state(state):
     with open(STATE_FILE, "w", encoding="utf-8") as f:
         json.dump(state, f, ensure_ascii=False, indent=2)
 
-
 def send_telegram(text):
     try:
-        url = f"https://telegram.org{TG_TOKEN}/sendMessage"
+        url = f"https://{TG_HOST}/bot{TG_TOKEN}/sendMessage"
         requests.post(
             url,
             json={"chat_id": TG_CHAT_ID, "text": text, "parse_mode": "HTML"},
@@ -51,7 +47,6 @@ def send_telegram(text):
         )
     except Exception as e:
         print("Ошибка отправки:", e)
-
 
 def get_stat_val(competitor, stat_names):
     for s in competitor.get("statistics", []):
@@ -61,7 +56,6 @@ def get_stat_val(competitor, stat_names):
             except Exception:
                 return 0
     return 0
-
 
 def american_to_decimal(am_odd):
     try:
@@ -73,7 +67,6 @@ def american_to_decimal(am_odd):
     except Exception:
         pass
     return None
-
 
 def parse_prematch_odds(comp):
     try:
@@ -100,7 +93,6 @@ def parse_prematch_odds(comp):
     except Exception:
         return None, ""
 
-
 def format_stats_line(state):
     wins = state.get("wins", 0)
     losses = state.get("losses", 0)
@@ -110,20 +102,15 @@ def format_stats_line(state):
     winrate = round((wins / total) * 100, 1)
     return f"\n📈 Статистика: <b>{wins}✅ / {losses}❌ ({winrate}%)</b>"
 
-
 def check_first_half_goal(comp, home, away):
-    # 1. Проверяем события матча (details) на наличие гола в 1-м тайме
     for detail in comp.get("details") or []:
         if isinstance(detail, dict) and detail.get("scoringPlay") is True:
             clock_val = (detail.get("clock") or {}).get("value", 0)
-            # Гол забит до 45+ минут (в первом тайме)
             if clock_val <= 3600:
                 return True
-    # 2. Если матч сейчас в 1-м тайме или на перерыве, проверяем общий счёт
     goals_h = int(home.get("score", 0) or 0)
     goals_a = int(away.get("score", 0) or 0)
     return (goals_h + goals_a) > 0
-
 
 def check_matches():
     state_data = load_state()
@@ -170,7 +157,6 @@ def check_matches():
         home = competitors[0] if competitors[0].get("homeAway") == "home" else competitors[1]
         away = competitors[1] if competitors[0].get("homeAway") == "home" else competitors[0]
 
-        # Если 1-й тайм ещё идёт или перерыв — проверяем, забили ли гол
         if period == 1 or status_name == "STATUS_HALFTIME":
             if check_first_half_goal(comp, home, away):
                 info["status"] = "win"
@@ -180,7 +166,6 @@ def check_matches():
                 info["status"] = "loss"
                 state_data["losses"] += 1
                 updated = True
-        # Если начался 2-й тайм или матч завершился, закрываем исход по событиям 1-го тайма
         elif period >= 2 or game_state == "post":
             if check_first_half_goal(comp, home, away):
                 info["status"] = "win"
@@ -243,7 +228,8 @@ def check_matches():
 
         activity_index = round((total_shots + corners) / max(elapsed, 1), 2)
 
-        if shots_on_target >= 1 and activity_index >= 0.20 and red_cards == 0:
+        # Порог индекса активности 0.35
+        if shots_on_target >= 1 and activity_index >= 0.35 and red_cards == 0:
             league_name = (ev.get("season") or {}).get("slug", "Unknown League")
             home_name = (home.get("team") or {}).get("displayName", "Home")
             away_name = (away.get("team") or {}).get("displayName", "Away")
@@ -272,6 +258,8 @@ def check_matches():
     if updated:
         save_state(state_data)
 
-
 if __name__ == "__main__":
     check_matches()
+
+        
+        
