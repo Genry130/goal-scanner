@@ -9,6 +9,22 @@ STATE_FILE = "sent_matches.json"
 ESPN_HOST = "".join(["site.api.", "espn", ".com"])
 TG_HOST = "".join(["api.", "telegram", ".org"])
 
+# Список лиг для сканирования (общая лента + 28 результативных чемпионатов)
+LEAGUES = [
+    "all",
+    "eng.1", "eng.2", "eng.3",
+    "esp.1", "esp.2",
+    "ita.1", "ita.2",
+    "ger.1", "ger.2",
+    "fra.1", "fra.2",
+    "ned.1", "ned.2",
+    "bel.1", "por.1", "tur.1",
+    "sco.1", "gre.1", "aut.1", "sui.1",
+    "den.1", "swe.1", "nor.1",
+    "uefa.champions", "uefa.europa", "uefa.europa.conf",
+    "usa.1", "bra.1", "arg.1", "mex.1",
+]
+
 def load_state():
     default_state = {"matches": {}, "wins": 0, "losses": 0}
     if os.path.exists(STATE_FILE):
@@ -112,25 +128,30 @@ def check_first_half_goal(comp, home, away):
     goals_a = int(away.get("score", 0) or 0)
     return (goals_h + goals_a) > 0
 
+def fetch_all_events():
+    events_by_id = {}
+    for league in LEAGUES:
+        try:
+            url = f"https://{ESPN_HOST}/apis/site/v2/sports/soccer/{league}/scoreboard"
+            res = requests.get(url, timeout=8)
+            if res.status_code != 200:
+                continue
+            for ev in res.json().get("events") or []:
+                if isinstance(ev, dict) and ev.get("id"):
+                    events_by_id[str(ev.get("id"))] = ev
+        except Exception:
+            continue
+    return events_by_id
+
 def check_matches():
     state_data = load_state()
     matches_db = state_data["matches"]
 
-    try:
-        url = f"https://{ESPN_HOST}/apis/site/v2/sports/soccer/all/scoreboard"
-        res = requests.get(url, timeout=15)
-        if res.status_code != 200:
-            return
-        events = res.json().get("events") or []
-    except Exception:
+    events_by_id = fetch_all_events()
+    if not events_by_id:
         return
 
     updated = False
-    events_by_id = {}
-
-    for ev in events:
-        if isinstance(ev, dict) and ev.get("id"):
-            events_by_id[str(ev.get("id"))] = ev
 
     # --- ЭТАП 1: Проверяем результаты старых сигналов (pending) ---
     for mid, info in list(matches_db.items()):
@@ -176,12 +197,8 @@ def check_matches():
             updated = True
 
     # --- ЭТАП 2: Ищем новые сигналы ---
-    for ev in events:
-        if not isinstance(ev, dict):
-            continue
-
-        event_id = str(ev.get("id") or "")
-        if not event_id or event_id in matches_db:
+    for event_id, ev in events_by_id.items():
+        if event_id in matches_db:
             continue
 
         status = ev.get("status") or {}
@@ -255,12 +272,8 @@ def check_matches():
             )
             send_telegram(msg)
 
-
     if updated:
         save_state(state_data)
 
 if __name__ == "__main__":
     check_matches()
-
-        
-        
