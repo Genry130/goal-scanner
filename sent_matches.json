@@ -72,10 +72,10 @@
       "match": "Real Madrid — Osasuna"
     },
     "401938872": {
-      "status": "pending",
+      "status": "loss",
       "match": "Guadalajara — Cruz Azul"
     }
   },
   "wins": 1,
-  "losses": 1
+  "losses": 2
 }
