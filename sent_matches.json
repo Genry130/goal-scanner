@@ -80,10 +80,10 @@
       "match": "Atalanta — Genoa"
     },
     "401875828": {
-      "status": "pending",
+      "status": "win",
       "match": "FC Emmen — Helmond Sport"
     }
   },
-  "wins": 1,
+  "wins": 2,
   "losses": 0
 }
