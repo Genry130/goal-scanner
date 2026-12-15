@@ -9,7 +9,6 @@ STATE_FILE = "sent_matches.json"
 ESPN_HOST = "".join(["site.api.", "espn", ".com"])
 TG_HOST = "".join(["api.", "telegram", ".org"])
 
-# Список лиг для сканирования (общая лента + 28 результативных чемпионатов)
 LEAGUES = [
     "all",
     "eng.1", "eng.2", "eng.3",
@@ -17,12 +16,19 @@ LEAGUES = [
     "ita.1", "ita.2",
     "ger.1", "ger.2",
     "fra.1", "fra.2",
-    "ned.1", "ned.2",
-    "bel.1", "por.1", "tur.1",
-    "sco.1", "gre.1", "aut.1", "sui.1",
-    "den.1", "swe.1", "nor.1",
     "uefa.champions", "uefa.europa", "uefa.europa.conf",
-    "usa.1", "bra.1", "arg.1", "mex.1",
+    "ned.1", "ned.2",
+    "bel.1", "bel.2",
+    "por.1", "por.2",
+    "tur.1", "tur.2",
+    "sco.1", "sco.2",
+    "gre.1", "aut.1", "sui.1",
+    "den.1", "swe.1", "nor.1",
+    "pol.1", "cze.1", "cro.1", "rou.1", "isr.1", "cyp.1",
+    "aus.1", "jpn.1", "kor.1", "sau.1",
+    "usa.1", "mex.1",
+    "bra.1", "arg.1", "col.1", "chi.1", "per.1",
+    "conmebol.libertadores", "conmebol.sudamericana",
 ]
 
 def load_state():
@@ -108,7 +114,6 @@ def parse_prematch_odds(comp):
         return total_line, odds_text
     except Exception:
         return None, ""
-
 def format_stats_line(state):
     wins = state.get("wins", 0)
     losses = state.get("losses", 0)
@@ -153,7 +158,6 @@ def check_matches():
 
     updated = False
 
-    # --- ЭТАП 1: Проверяем результаты старых сигналов (pending) ---
     for mid, info in list(matches_db.items()):
         if not isinstance(info, dict) or info.get("status") != "pending":
             continue
@@ -196,7 +200,6 @@ def check_matches():
                 state_data["losses"] += 1
             updated = True
 
-    # --- ЭТАП 2: Ищем новые сигналы ---
     for event_id, ev in events_by_id.items():
         if event_id in matches_db:
             continue
@@ -245,7 +248,6 @@ def check_matches():
 
         activity_index = round((total_shots + corners) / max(elapsed, 1), 2)
 
-        # Порог индекса активности 0.35
         if shots_on_target >= 1 and activity_index >= 0.35 and red_cards == 0:
             league_name = (ev.get("season") or {}).get("slug", "Unknown League")
             home_name = (home.get("team") or {}).get("displayName", "Home")
@@ -277,3 +279,7 @@ def check_matches():
 
 if __name__ == "__main__":
     check_matches()
+
+    
+                
+                
