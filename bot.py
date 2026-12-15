@@ -1,6 +1,7 @@
 import os
 import json
 import requests
+from concurrent.futures import ThreadPoolExecutor
 
 TG_TOKEN = os.environ["TG_TOKEN"]
 TG_CHAT_ID = os.environ["TG_CHAT_ID"]
@@ -135,18 +136,25 @@ def check_first_half_goal(comp, home, away):
 
 def fetch_all_events():
     events_by_id = {}
-    for league in LEAGUES:
+
+    def get_league(league):
         try:
             url = f"https://{ESPN_HOST}/apis/site/v2/sports/soccer/{league}/scoreboard"
             res = requests.get(url, timeout=8)
-            if res.status_code != 200:
-                continue
-            for ev in res.json().get("events") or []:
+            if res.status_code == 200:
+                return res.json().get("events") or []
+        except Exception:
+            pass
+        return []
+
+    with ThreadPoolExecutor(max_workers=15) as executor:
+        for ev_list in executor.map(get_league, LEAGUES):
+            for ev in ev_list:
                 if isinstance(ev, dict) and ev.get("id"):
                     events_by_id[str(ev.get("id"))] = ev
-        except Exception:
-            continue
+
     return events_by_id
+
 
 def check_matches():
     state_data = load_state()
