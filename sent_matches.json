@@ -92,10 +92,10 @@
       "match": "Al Ahli — Al Ettifaq"
     },
     "401901987": {
-      "status": "pending",
+      "status": "loss",
       "match": "Kaizer Chiefs — TS Galaxy FC"
     }
   },
   "wins": 4,
-  "losses": 0
+  "losses": 1
 }
