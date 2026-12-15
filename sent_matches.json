@@ -88,10 +88,10 @@
       "match": "Espanyol — Celta Vigo"
     },
     "401900854": {
-      "status": "pending",
+      "status": "win",
       "match": "Al Ahli — Al Ettifaq"
     }
   },
-  "wins": 3,
+  "wins": 4,
   "losses": 0
 }
