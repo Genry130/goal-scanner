@@ -112,7 +112,7 @@
       "match": "Odisha FC — Sporting Club Delhi"
     },
     "401900853": {
-      "status": "pending",
+      "status": "win",
       "match": "Al Fateh — Al Kholood"
     },
     "401900847": {
@@ -120,6 +120,6 @@
       "match": "Al Shabab — Neom SC"
     }
   },
-  "wins": 6,
+  "wins": 7,
   "losses": 3
 }
