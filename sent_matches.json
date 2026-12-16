@@ -96,14 +96,14 @@
       "match": "Kaizer Chiefs — TS Galaxy FC"
     },
     "401877526": {
-      "status": "pending",
+      "status": "loss",
       "match": "Gamba Osaka — Kashiwa Reysol"
     },
     "401877544": {
-      "status": "pending",
+      "status": "loss",
       "match": "Kashima Antlers — Machida Zelvia"
     }
   },
   "wins": 4,
-  "losses": 1
+  "losses": 3
 }
