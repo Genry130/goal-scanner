@@ -221,7 +221,7 @@ def check_matches():
             continue
 
         elapsed = int(clock_sec // 60)
-        if not (16 <= elapsed <= 30):
+        if not (20 <= elapsed <= 32):
             continue
 
         competitions = ev.get("competitions") or []
@@ -256,19 +256,26 @@ def check_matches():
 
         activity_index = round((total_shots + corners) / max(elapsed, 1), 2)
 
-        if shots_on_target >= 1 and activity_index >= 0.35 and red_cards == 0:
-            league_name = (ev.get("season") or {}).get("slug", "Unknown League")
+                total_line, odds_text = parse_prematch_odds(comp)
+        if total_line is not None and float(total_line) < 2.5:
+            continue
+
+        if shots_on_target >= 1 and total_shots >= 5 and activity_index >= 0.35 and red_cards == 0:
+            league_name = (ev.get("season") or {}).get("slug", "")
             home_name = (home.get("team") or {}).get("displayName", "Home")
             away_name = (away.get("team") or {}).get("displayName", "Away")
 
             matches_db[event_id] = {
                 "status": "pending",
-                "match": f"{home_name} — {away_name}",
+                "match": f"{home_name} — {away_name}"
             }
             updated = True
 
-            _, odds_text = parse_prematch_odds(comp)
             stats_text = format_stats_line(state_data)
+
+
+
+        
 
             msg = (
                 f"⚽ <b>Сигнал на гол в 1-м тайме (0:0)</b>\n"
