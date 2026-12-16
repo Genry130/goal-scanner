@@ -134,6 +134,14 @@
     "401938082": {
       "status": "win",
       "match": "Reus FC Reddis — Real Sociedad"
+    },
+    "401923384": {
+      "status": "pending",
+      "match": "Ipswich Town — Tottenham Hotspur"
+    },
+    "401882466": {
+      "status": "pending",
+      "match": "Tenerife — Alavés"
     }
   },
   "wins": 10,
