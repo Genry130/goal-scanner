@@ -132,10 +132,10 @@
       "match": "GVVV — Feyenoord Rotterdam"
     },
     "401938082": {
-      "status": "pending",
+      "status": "win",
       "match": "Reus FC Reddis — Real Sociedad"
     }
   },
-  "wins": 8,
+  "wins": 9,
   "losses": 5
 }
