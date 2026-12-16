@@ -172,10 +172,10 @@
       "match": "Paris Saint-Germain — Juventus"
     },
     "401938069": {
-      "status": "pending",
+      "status": "win",
       "match": "Sant Andreu — Valencia"
     }
   },
-  "wins": 14,
+  "wins": 15,
   "losses": 6
 }
