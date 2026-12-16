@@ -128,7 +128,7 @@
       "match": "Atromitos — AEK Athens"
     },
     "401932626": {
-      "status": "pending",
+      "status": "win",
       "match": "GVVV — Feyenoord Rotterdam"
     },
     "401938082": {
@@ -136,6 +136,6 @@
       "match": "Reus FC Reddis — Real Sociedad"
     }
   },
-  "wins": 9,
+  "wins": 10,
   "losses": 5
 }
