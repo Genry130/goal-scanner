@@ -160,7 +160,7 @@
       "match": "Napoli — Fiorentina"
     },
     "401932187": {
-      "status": "pending",
+      "status": "win",
       "match": "Liverpool — AFC Bournemouth"
     },
     "401938084": {
@@ -168,7 +168,7 @@
       "match": "Mirandés — Deportivo"
     },
     "401916966": {
-      "status": "pending",
+      "status": "win",
       "match": "Paris Saint-Germain — Juventus"
     },
     "401938069": {
@@ -176,6 +176,6 @@
       "match": "Sant Andreu — Valencia"
     }
   },
-  "wins": 15,
+  "wins": 17,
   "losses": 6
 }
