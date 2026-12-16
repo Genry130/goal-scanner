@@ -152,7 +152,7 @@
       "match": "Roma — Real Madrid"
     },
     "401916965": {
-      "status": "pending",
+      "status": "loss",
       "match": "Servette — Paris FC"
     },
     "401912251": {
@@ -177,5 +177,5 @@
     }
   },
   "wins": 17,
-  "losses": 6
+  "losses": 7
 }
