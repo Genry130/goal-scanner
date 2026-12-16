@@ -140,10 +140,10 @@
       "match": "Ipswich Town — Tottenham Hotspur"
     },
     "401882466": {
-      "status": "pending",
+      "status": "loss",
       "match": "Tenerife — Alavés"
     }
   },
   "wins": 11,
-  "losses": 5
+  "losses": 6
 }
