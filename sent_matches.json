@@ -148,7 +148,7 @@
       "match": "Crystal Palace — Sunderland"
     },
     "401916973": {
-      "status": "pending",
+      "status": "win",
       "match": "Roma — Real Madrid"
     },
     "401916965": {
@@ -158,8 +158,16 @@
     "401912251": {
       "status": "pending",
       "match": "Napoli — Fiorentina"
+    },
+    "401932187": {
+      "status": "pending",
+      "match": "Liverpool — AFC Bournemouth"
+    },
+    "401938084": {
+      "status": "pending",
+      "match": "Mirandés — Deportivo"
     }
   },
-  "wins": 12,
+  "wins": 13,
   "losses": 6
 }
