@@ -124,10 +124,10 @@
       "match": "Polokwane City FC — Golden Arrows"
     },
     "401896749": {
-      "status": "pending",
+      "status": "loss",
       "match": "Atromitos — AEK Athens"
     }
   },
   "wins": 8,
-  "losses": 4
+  "losses": 5
 }
