@@ -164,7 +164,7 @@
       "match": "Liverpool — AFC Bournemouth"
     },
     "401938084": {
-      "status": "pending",
+      "status": "loss",
       "match": "Mirandés — Deportivo"
     },
     "401916966": {
@@ -177,5 +177,5 @@
     }
   },
   "wins": 17,
-  "losses": 7
+  "losses": 8
 }
