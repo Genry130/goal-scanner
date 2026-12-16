@@ -108,10 +108,14 @@
       "match": "Chennaiyin FC — Inter Kashi"
     },
     "401925386": {
-      "status": "pending",
+      "status": "win",
       "match": "Odisha FC — Sporting Club Delhi"
+    },
+    "401900853": {
+      "status": "pending",
+      "match": "Al Fateh — Al Kholood"
     }
   },
-  "wins": 5,
+  "wins": 6,
   "losses": 3
 }
