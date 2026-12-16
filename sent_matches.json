@@ -120,10 +120,10 @@
       "match": "Al Shabab — Neom SC"
     },
     "401901985": {
-      "status": "pending",
+      "status": "loss",
       "match": "Polokwane City FC — Golden Arrows"
     }
   },
   "wins": 8,
-  "losses": 3
+  "losses": 4
 }
