@@ -156,7 +156,7 @@
       "match": "Servette — Paris FC"
     },
     "401912251": {
-      "status": "pending",
+      "status": "win",
       "match": "Napoli — Fiorentina"
     },
     "401932187": {
@@ -166,8 +166,16 @@
     "401938084": {
       "status": "pending",
       "match": "Mirandés — Deportivo"
+    },
+    "401916966": {
+      "status": "pending",
+      "match": "Paris Saint-Germain — Juventus"
+    },
+    "401938069": {
+      "status": "pending",
+      "match": "Sant Andreu — Valencia"
     }
   },
-  "wins": 13,
+  "wins": 14,
   "losses": 6
 }
