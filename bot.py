@@ -256,7 +256,7 @@ def check_matches():
 
         activity_index = round((total_shots + corners) / max(elapsed, 1), 2)
 
-                total_line, odds_text = parse_prematch_odds(comp)
+        total_line, odds_text = parse_prematch_odds(comp)
         if total_line is not None and float(total_line) < 2.5:
             continue
 
