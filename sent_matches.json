@@ -188,7 +188,7 @@
       "match": "Red Star Belgrade — Trabzonspor"
     },
     "401915613": {
-      "status": "pending",
+      "status": "win",
       "match": "Universitatea Craiova — F.C. København"
     },
     "401915619": {
@@ -196,6 +196,6 @@
       "match": "Inter D'Escaldes — AGF"
     }
   },
-  "wins": 17,
+  "wins": 18,
   "losses": 8
 }
