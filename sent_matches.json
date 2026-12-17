@@ -176,7 +176,7 @@
       "match": "Sant Andreu — Valencia"
     },
     "401915730": {
-      "status": "pending",
+      "status": "loss",
       "match": "FC Midtjylland — Hajduk Split"
     },
     "401915616": {
@@ -197,5 +197,5 @@
     }
   },
   "wins": 21,
-  "losses": 8
+  "losses": 9
 }
