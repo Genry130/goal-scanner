@@ -184,7 +184,7 @@
       "match": "Panathinaikos — Brighton & Hove Albion"
     },
     "401915622": {
-      "status": "pending",
+      "status": "win",
       "match": "Red Star Belgrade — Trabzonspor"
     },
     "401915613": {
@@ -196,6 +196,6 @@
       "match": "Inter D'Escaldes — AGF"
     }
   },
-  "wins": 20,
+  "wins": 21,
   "losses": 8
 }
