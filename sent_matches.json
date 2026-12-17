@@ -180,7 +180,7 @@
       "match": "FC Midtjylland — Hajduk Split"
     },
     "401915616": {
-      "status": "pending",
+      "status": "win",
       "match": "Panathinaikos — Brighton & Hove Albion"
     },
     "401915622": {
@@ -192,10 +192,10 @@
       "match": "Universitatea Craiova — F.C. København"
     },
     "401915619": {
-      "status": "pending",
+      "status": "win",
       "match": "Inter D'Escaldes — AGF"
     }
   },
-  "wins": 18,
+  "wins": 20,
   "losses": 8
 }
