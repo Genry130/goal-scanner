@@ -196,10 +196,10 @@
       "match": "Inter D'Escaldes — AGF"
     },
     "401937565": {
-      "status": "pending",
+      "status": "win",
       "match": "Nice — Toulouse"
     }
   },
-  "wins": 21,
+  "wins": 22,
   "losses": 9
 }
