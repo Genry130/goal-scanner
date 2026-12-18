@@ -200,10 +200,10 @@
       "match": "Nice — Toulouse"
     },
     "401875016": {
-      "status": "pending",
+      "status": "win",
       "match": "Frosinone — Lazio"
     }
   },
-  "wins": 22,
+  "wins": 23,
   "losses": 9
 }
