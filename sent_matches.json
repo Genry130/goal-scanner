@@ -256,10 +256,14 @@
       "match": "Asteras Tripoli — PAOK"
     },
     "401875508": {
-      "status": "pending",
+      "status": "win",
       "match": "Fortuna Sittard — Sparta Rotterdam"
+    },
+    "401896705": {
+      "status": "pending",
+      "match": "Kifisia — Atromitos"
     }
   },
-  "wins": 29,
+  "wins": 30,
   "losses": 16
 }
