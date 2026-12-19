@@ -272,10 +272,10 @@
       "match": "Lommel SK — RAAL La Louvière"
     },
     "401878912": {
-      "status": "pending",
+      "status": "win",
       "match": "Royal Charleroi SC — Racing Genk"
     }
   },
-  "wins": 31,
+  "wins": 32,
   "losses": 17
 }
