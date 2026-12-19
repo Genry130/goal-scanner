@@ -228,10 +228,10 @@
       "match": "Aston Villa — London City Lionesses"
     },
     "401874973": {
-      "status": "pending",
+      "status": "win",
       "match": "Sassuolo — Parma"
     }
   },
-  "wins": 26,
+  "wins": 27,
   "losses": 12
 }
