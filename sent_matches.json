@@ -248,10 +248,14 @@
       "match": "Chateaubriant — Brest"
     },
     "401878913": {
-      "status": "pending",
+      "status": "win",
       "match": "Cercle Brugge KSV — Zulte-Waregem"
+    },
+    "401896708": {
+      "status": "pending",
+      "match": "Asteras Tripoli — PAOK"
     }
   },
-  "wins": 27,
+  "wins": 28,
   "losses": 16
 }
