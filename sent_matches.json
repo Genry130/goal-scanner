@@ -210,6 +210,14 @@
     "401877497": {
       "status": "win",
       "match": "V-Varen Nagasaki — Urawa Red Diamonds"
+    },
+    "401877494": {
+      "status": "pending",
+      "match": "Gamba Osaka — Machida Zelvia"
+    },
+    "401877500": {
+      "status": "pending",
+      "match": "Kawasaki Frontale — Kashiwa Reysol"
     }
   },
   "wins": 25,
