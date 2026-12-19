@@ -220,7 +220,7 @@
       "match": "Kawasaki Frontale — Kashiwa Reysol"
     },
     "401880053": {
-      "status": "pending",
+      "status": "win",
       "match": "Sheffield Wednesday — Luton Town"
     },
     "401902841": {
@@ -228,6 +228,6 @@
       "match": "Aston Villa — London City Lionesses"
     }
   },
-  "wins": 25,
+  "wins": 26,
   "losses": 11
 }
