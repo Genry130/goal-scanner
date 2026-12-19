@@ -234,6 +234,10 @@
     "401884692": {
       "status": "loss",
       "match": "SV Elversberg — Hamburg SV"
+    },
+    "401878307": {
+      "status": "pending",
+      "match": "Dundee United — Kilmarnock"
     }
   },
   "wins": 27,
