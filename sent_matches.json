@@ -232,10 +232,10 @@
       "match": "Sassuolo — Parma"
     },
     "401884692": {
-      "status": "pending",
+      "status": "loss",
       "match": "SV Elversberg — Hamburg SV"
     }
   },
   "wins": 27,
-  "losses": 12
+  "losses": 13
 }
