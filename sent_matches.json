@@ -260,10 +260,10 @@
       "match": "Fortuna Sittard — Sparta Rotterdam"
     },
     "401896705": {
-      "status": "pending",
+      "status": "win",
       "match": "Kifisia — Atromitos"
     }
   },
-  "wins": 30,
+  "wins": 31,
   "losses": 16
 }
