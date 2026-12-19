@@ -252,7 +252,7 @@
       "match": "Cercle Brugge KSV — Zulte-Waregem"
     },
     "401896708": {
-      "status": "pending",
+      "status": "win",
       "match": "Asteras Tripoli — PAOK"
     },
     "401875508": {
@@ -260,6 +260,6 @@
       "match": "Fortuna Sittard — Sparta Rotterdam"
     }
   },
-  "wins": 28,
+  "wins": 29,
   "losses": 16
 }
