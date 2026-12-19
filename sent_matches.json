@@ -240,11 +240,11 @@
       "match": "Dundee United — Kilmarnock"
     },
     "401937582": {
-      "status": "pending",
+      "status": "loss",
       "match": "Racing Club de France — Le Havre AC"
     },
     "401937572": {
-      "status": "pending",
+      "status": "loss",
       "match": "Chateaubriant — Brest"
     },
     "401878913": {
@@ -253,5 +253,5 @@
     }
   },
   "wins": 27,
-  "losses": 14
+  "losses": 16
 }
