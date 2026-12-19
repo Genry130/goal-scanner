@@ -224,10 +224,10 @@
       "match": "Sheffield Wednesday — Luton Town"
     },
     "401902841": {
-      "status": "pending",
+      "status": "loss",
       "match": "Aston Villa — London City Lionesses"
     }
   },
   "wins": 26,
-  "losses": 11
+  "losses": 12
 }
