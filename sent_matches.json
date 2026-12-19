@@ -268,7 +268,7 @@
       "match": "Almere City — Vitesse"
     },
     "401878911": {
-      "status": "pending",
+      "status": "win",
       "match": "Lommel SK — RAAL La Louvière"
     },
     "401878912": {
@@ -276,6 +276,6 @@
       "match": "Royal Charleroi SC — Racing Genk"
     }
   },
-  "wins": 32,
+  "wins": 33,
   "losses": 17
 }
