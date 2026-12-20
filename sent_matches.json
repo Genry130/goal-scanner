@@ -312,10 +312,10 @@
       "match": "Besiktas — Caykur Rizespor"
     },
     "401896802": {
-      "status": "pending",
+      "status": "loss",
       "match": "OFI Crete — Kalamata"
     }
   },
   "wins": 40,
-  "losses": 19
+  "losses": 20
 }
