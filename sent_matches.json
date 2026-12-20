@@ -280,10 +280,10 @@
       "match": "Adelaide United FC — Newcastle Jets"
     },
     "401902843": {
-      "status": "pending",
+      "status": "win",
       "match": "Charlton Athletic — Arsenal"
     }
   },
-  "wins": 33,
+  "wins": 34,
   "losses": 18
 }
