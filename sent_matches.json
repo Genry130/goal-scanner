@@ -304,7 +304,7 @@
       "match": "Celta Vigo — Atlético Madrid"
     },
     "401875507": {
-      "status": "pending",
+      "status": "loss",
       "match": "Go Ahead Eagles — Ajax Amsterdam"
     },
     "401888215": {
@@ -313,5 +313,5 @@
     }
   },
   "wins": 39,
-  "losses": 18
+  "losses": 19
 }
