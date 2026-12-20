@@ -292,7 +292,7 @@
       "match": "1. FC Heidenheim 1846 — TSV Eintracht Braunschweig"
     },
     "401878739": {
-      "status": "pending",
+      "status": "win",
       "match": "Brighton & Hove Albion — Ipswich Town"
     },
     "401879198": {
@@ -300,6 +300,6 @@
       "match": "Nottingham Forest — Everton"
     }
   },
-  "wins": 36,
+  "wins": 37,
   "losses": 18
 }
