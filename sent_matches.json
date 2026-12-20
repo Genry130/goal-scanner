@@ -316,10 +316,10 @@
       "match": "OFI Crete — Kalamata"
     },
     "401883085": {
-      "status": "pending",
+      "status": "loss",
       "match": "FC Andorra — Cádiz"
     }
   },
   "wins": 40,
-  "losses": 20
+  "losses": 21
 }
