@@ -300,10 +300,10 @@
       "match": "Nottingham Forest — Everton"
     },
     "401882764": {
-      "status": "pending",
+      "status": "win",
       "match": "Celta Vigo — Atlético Madrid"
     }
   },
-  "wins": 38,
+  "wins": 39,
   "losses": 18
 }
