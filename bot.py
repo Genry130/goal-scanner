@@ -260,7 +260,7 @@ def check_matches():
         if total_line is not None and float(total_line) < 2.5:
             continue
 
-        if shots_on_target >= 1 and total_shots >= 5 and activity_index >= 0.40 and red_cards == 0:
+        if shots_on_target >= 1 and total_shots >= 5 and activity_index >= 0.45 and red_cards == 0:
             league_name = (ev.get("season") or {}).get("slug", "")
             home_name = (home.get("team") or {}).get("displayName", "Home")
             away_name = (away.get("team") or {}).get("displayName", "Away")
