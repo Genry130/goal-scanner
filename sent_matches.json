@@ -296,10 +296,10 @@
       "match": "Brighton & Hove Albion — Ipswich Town"
     },
     "401879198": {
-      "status": "pending",
+      "status": "win",
       "match": "Nottingham Forest — Everton"
     }
   },
-  "wins": 37,
+  "wins": 38,
   "losses": 18
 }
