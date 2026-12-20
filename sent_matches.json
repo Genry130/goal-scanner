@@ -320,10 +320,10 @@
       "match": "FC Andorra — Cádiz"
     },
     "401885359": {
-      "status": "pending",
+      "status": "loss",
       "match": "Santa Clara — Vitória de Guimaraes"
     }
   },
   "wins": 40,
-  "losses": 21
+  "losses": 22
 }
