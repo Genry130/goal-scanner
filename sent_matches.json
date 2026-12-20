@@ -284,7 +284,7 @@
       "match": "Charlton Athletic — Arsenal"
     },
     "401878910": {
-      "status": "pending",
+      "status": "win",
       "match": "Standard Liege — Anderlecht"
     },
     "401885018": {
@@ -292,6 +292,6 @@
       "match": "1. FC Heidenheim 1846 — TSV Eintracht Braunschweig"
     }
   },
-  "wins": 35,
+  "wins": 36,
   "losses": 18
 }
