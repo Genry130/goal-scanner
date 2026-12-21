@@ -14,7 +14,8 @@ MIN_SHOTS_ON_TARGET = 3        # Выстрелы в цель >= 3
 MIN_TOTAL_SHOTS = 6            # Минимум 6 ударов всего
 MIN_ACTIVITY_INDEX = 0.45      # Аналог Импульса >= 60
 
-STATE_FILE = "state.json"
+STATE_FILE = "sent_matches.json"
+
 ESPN_HOST = "".join(["site.api.", "espn", ".com"])
 SOFA_API = "".join(["https://api.", "sofascore", ".com/api/v1"])
 TG_HOST = "".join(["api.", "telegram", ".org"])
