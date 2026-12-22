@@ -9,10 +9,10 @@
       "match": "Notts County - Blackpool"
     },
     "401880833": {
-      "status": "pending",
+      "status": "win",
       "match": "Mansfield - Leyton Orient"
     }
   },
-  "wins": 2,
+  "wins": 3,
   "losses": 0
 }
