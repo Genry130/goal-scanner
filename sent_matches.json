@@ -1,10 +1,10 @@
 {
   "matches": {
     "s365_4906154": {
-      "status": "pending",
+      "status": "win",
       "match": "Başakşehir - Bursaspor"
     }
   },
-  "wins": 0,
+  "wins": 1,
   "losses": 0
 }
