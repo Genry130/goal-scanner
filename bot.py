@@ -11,8 +11,8 @@ TG_CHAT_ID = os.environ.get("TG_CHAT_ID", "")
 MIN_MINUTE = 15
 MAX_MINUTE = 35
 MIN_SHOTS_ON_TARGET = 1       # Выстрелы в цель
-MIN_TOTAL_SHOTS = 3           # Минимум 6 ударов всего
-MIN_ACTIVITY_INDEX = 0.40     # Аналог Импульса / Индекса активности
+MIN_TOTAL_SHOTS = 3           # Минимум ударов всего
+MIN_ACTIVITY_INDEX = 0.40     # Порог индекса активности
 
 STATE_FILE = "sent_matches.json"
 
@@ -42,7 +42,6 @@ LEAGUES = [
     "fifa.friendly", "fifa.worldq.uefa", "fifa.worldq.conmebol"
 ]
 
-
 def load_state():
     default_state = {"matches": {}, "wins": 0, "losses": 0}
     if os.path.exists(STATE_FILE):
@@ -58,7 +57,6 @@ def load_state():
             pass
     return default_state
 
-
 def save_state(state):
     matches = state.get("matches", {})
     if len(matches) > 500:
@@ -66,7 +64,6 @@ def save_state(state):
         state["matches"] = {k: matches[k] for k in last_keys}
     with open(STATE_FILE, "w", encoding="utf-8") as f:
         json.dump(state, f, ensure_ascii=False, indent=2)
-
 
 def send_telegram(text):
     if not TG_TOKEN or not TG_CHAT_ID:
@@ -81,7 +78,6 @@ def send_telegram(text):
     except Exception as e:
         print("Ошибка Telegram:", e)
 
-
 def get_stat_val(competitor, stat_names):
     for s in competitor.get("statistics", []):
         if isinstance(s, dict) and s.get("name") in stat_names:
@@ -90,7 +86,6 @@ def get_stat_val(competitor, stat_names):
             except Exception:
                 return 0
     return 0
-
 
 def american_to_decimal(am_odd):
     try:
@@ -102,7 +97,6 @@ def american_to_decimal(am_odd):
     except Exception:
         pass
     return None
-
 
 def parse_prematch_odds(comp):
     try:
@@ -124,7 +118,6 @@ def parse_prematch_odds(comp):
     except Exception:
         return ""
 
-
 def format_stats_line(state):
     wins = state.get("wins", 0)
     losses = state.get("losses", 0)
@@ -133,7 +126,6 @@ def format_stats_line(state):
         return "\n📈 Статистика: <b>0✅ / 0❌</b>"
     winrate = round((wins / total) * 100, 1)
     return f"\n📈 Статистика: <b>{wins}✅ / {losses}❌ ({winrate}%)</b>"
-
 
 def fetch_espn_events():
     events_by_id = {}
@@ -158,11 +150,18 @@ def fetch_espn_events():
     return events_by_id
 def fetch_365scores_live():
     try:
-        url = f"https://{S365_HOST}/web/games/current/?appTypeId=5&langId=1&timezoneName=UTC&userCountryId=1&sports=1"
+        url = f"https://{S365_HOST}/web/games/allscores/?appTypeId=5&langId=1&timezoneName=UTC&userCountryId=1&sports=1&onlyLiveGames=true"
         res = requests.get(url, headers=S365_HEADERS, timeout=10)
         if res.status_code == 200:
             data = res.json()
-            competitions = {c.get("id"): c.get("name", "") for c in (data.get("competitions") or []) if isinstance(c, dict)}
+            countries = {c.get("id"): c.get("name", "") for c in (data.get("countries") or []) if isinstance(c, dict)}
+            competitions = {}
+            for c in (data.get("competitions") or []):
+                if isinstance(c, dict):
+                    c_name = c.get("name", "")
+                    country = countries.get(c.get("countryId"), "")
+                    competitions[c.get("id")] = f"{country} — {c_name}" if country else c_name
+
             games = data.get("games") or []
             for g in games:
                 if isinstance(g, dict):
@@ -171,7 +170,6 @@ def fetch_365scores_live():
     except Exception as e:
         print("Ошибка 365Scores live:", e)
     return []
-
 
 def get_365_game_details(game_id):
     try:
@@ -183,37 +181,34 @@ def get_365_game_details(game_id):
         pass
     return None
 
-
-def parse_365_stats(game_obj):
+def get_365_stats(game_id):
     total_shots, shots_on, corners, red_cards = 0, 0, 0, 0
-    if not isinstance(game_obj, dict):
+    try:
+        url = f"https://{S365_HOST}/web/game/stats/?appTypeId=5&langId=1&timezoneName=UTC&userCountryId=1&games={game_id}"
+        res = requests.get(url, headers=S365_HEADERS, timeout=8)
+        if res.status_code != 200:
+            return None
+        stats = res.json().get("statistics") or []
+        for st in stats:
+            if not isinstance(st, dict):
+                continue
+            name = str(st.get("name") or "").lower()
+            try:
+                val = int(float(str(st.get("value") or 0).replace("%", "")))
+            except Exception:
+                val = 0
+
+            if name in ("total shots", "shots total"):
+                total_shots += val
+            elif name in ("shots on target", "shots on goal"):
+                shots_on += val
+            elif name in ("corners", "corner kicks"):
+                corners += val
+            elif name == "red cards":
+                red_cards += val
         return total_shots, shots_on, corners, red_cards
-
-    home_comp = game_obj.get("homeCompetitor") or {}
-    away_comp = game_obj.get("awayCompetitor") or {}
-    red_cards += int(home_comp.get("redCards") or 0) + int(away_comp.get("redCards") or 0)
-
-    stats = game_obj.get("statistics") or []
-    for st in stats:
-        if not isinstance(st, dict):
-            continue
-        name = str(st.get("name") or "").lower()
-        try:
-            val = int(float(st.get("value") or 0))
-        except Exception:
-            val = 0
-
-        if name in ("total shots", "shots total"):
-            total_shots += val
-        elif name in ("shots on target", "shots on goal"):
-            shots_on += val
-        elif name in ("corners", "corner kicks"):
-            corners += val
-        elif name in ("red cards",) and red_cards == 0:
-            red_cards += val
-
-    return total_shots, shots_on, corners, red_cards
-
+    except Exception:
+        return None
 
 def main():
     state_data = load_state()
@@ -246,7 +241,7 @@ def main():
                 info["status"] = "win"
                 state_data["wins"] += 1
                 updated = True
-            elif st_group == 3:
+            elif st_group == 4:
                 info["status"] = "loss"
                 state_data["losses"] += 1
                 updated = True
@@ -327,7 +322,7 @@ def main():
             )
             send_telegram(msg)
 
-    # 3. Сканируем 365Scores
+    # 3. Сканируем 365Scores (живые матчи имеют statusGroup == 3)
     for g in s365_events:
         raw_id = g.get("id")
         if not raw_id:
@@ -336,7 +331,10 @@ def main():
         if s365_id in matches_db:
             continue
 
-        if g.get("statusGroup") != 2:
+        if g.get("statusGroup") != 3:
+            continue
+
+        if not g.get("hasStats"):
             continue
 
         elapsed = int(g.get("gameTime") or 0)
@@ -355,11 +353,11 @@ def main():
         if match_title.lower() in seen_names:
             continue
 
-        details = get_365_game_details(raw_id)
-        if not details:
+        stats = get_365_stats(raw_id)
+        if not stats:
             continue
 
-        total_shots, shots_on_target, corners, red_cards = parse_365_stats(details)
+        total_shots, shots_on_target, corners, red_cards = stats
         if red_cards != 0:
             continue
 
@@ -386,7 +384,6 @@ def main():
 
     if updated:
         save_state(state_data)
-
 
 if __name__ == "__main__":
     main()
