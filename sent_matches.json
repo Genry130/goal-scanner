@@ -5,10 +5,10 @@
       "match": "Başakşehir - Bursaspor"
     },
     "401936575": {
-      "status": "pending",
+      "status": "win",
       "match": "Notts County - Blackpool"
     }
   },
-  "wins": 1,
+  "wins": 2,
   "losses": 0
 }
