@@ -71,6 +71,14 @@
     "s365_4757887": {
       "status": "win",
       "match": "Portimonense - Lusitania De Lourosa FC"
+    },
+    "s365_4741214": {
+      "status": "pending",
+      "match": "Ross County - Montrose"
+    },
+    "s365_4741402": {
+      "status": "pending",
+      "match": "Elgin City - Forfar Athletic"
     }
   },
   "wins": 18,
