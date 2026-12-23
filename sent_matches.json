@@ -25,10 +25,18 @@
       "match": "Rasisalai United - Prachuap FC"
     },
     "s365_4815724": {
-      "status": "pending",
+      "status": "win",
       "match": "Korabi Peshkopi - Kukesi"
+    },
+    "s365_4770204": {
+      "status": "pending",
+      "match": "Partizani - Af Elbasani"
+    },
+    "s365_4866887": {
+      "status": "pending",
+      "match": "Hatta Club - Dubai United"
     }
   },
-  "wins": 6,
+  "wins": 7,
   "losses": 0
 }
