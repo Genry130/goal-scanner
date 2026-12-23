@@ -65,7 +65,7 @@
       "match": "Olympiacos - AEK Athens"
     },
     "s365_4804820": {
-      "status": "pending",
+      "status": "win",
       "match": "Zamalek SC - El Geish"
     },
     "s365_4757887": {
@@ -73,6 +73,6 @@
       "match": "Portimonense - Lusitania De Lourosa FC"
     }
   },
-  "wins": 16,
+  "wins": 17,
   "losses": 0
 }
