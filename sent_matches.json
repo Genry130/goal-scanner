@@ -45,7 +45,7 @@
       "match": "Al Salt - Doqarah"
     },
     "s365_4905098": {
-      "status": "pending",
+      "status": "win",
       "match": "Kifisia - Kalamata"
     },
     "s365_4905099": {
@@ -61,6 +61,6 @@
       "match": "Alanyaspor - 1461 Trabzon"
     }
   },
-  "wins": 14,
+  "wins": 15,
   "losses": 0
 }
