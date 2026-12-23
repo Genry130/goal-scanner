@@ -53,7 +53,7 @@
       "match": "OFI Crete - Asteras Tripolis"
     },
     "s365_4892089": {
-      "status": "pending",
+      "status": "win",
       "match": "Al Hussein - Shabab Al Urdon"
     },
     "s365_4906157": {
@@ -61,6 +61,6 @@
       "match": "Alanyaspor - 1461 Trabzon"
     }
   },
-  "wins": 13,
+  "wins": 14,
   "losses": 0
 }
