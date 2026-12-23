@@ -37,7 +37,7 @@
       "match": "Hatta Club - Dubai United"
     },
     "s365_4784476": {
-      "status": "pending",
+      "status": "win",
       "match": "Terengganu FC - Kuching City FC"
     },
     "s365_4892083": {
@@ -45,6 +45,6 @@
       "match": "Al Salt - Doqarah"
     }
   },
-  "wins": 8,
+  "wins": 9,
   "losses": 0
 }
