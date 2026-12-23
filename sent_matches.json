@@ -33,7 +33,7 @@
       "match": "Partizani - Af Elbasani"
     },
     "s365_4866887": {
-      "status": "pending",
+      "status": "win",
       "match": "Hatta Club - Dubai United"
     },
     "s365_4784476": {
@@ -45,6 +45,6 @@
       "match": "Al Salt - Doqarah"
     }
   },
-  "wins": 10,
+  "wins": 11,
   "losses": 0
 }
