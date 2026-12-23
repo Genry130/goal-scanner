@@ -13,7 +13,7 @@
       "match": "Mansfield - Leyton Orient"
     },
     "s365_4911706": {
-      "status": "pending",
+      "status": "win",
       "match": "Shimizu S-Pulse - Kashima Antlers"
     },
     "s365_4911705": {
@@ -21,6 +21,6 @@
       "match": "Yokohama FC - Yokohama F. Marinos"
     }
   },
-  "wins": 3,
+  "wins": 4,
   "losses": 0
 }
