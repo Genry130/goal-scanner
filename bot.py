@@ -10,8 +10,8 @@ TG_CHAT_ID = os.environ.get("TG_CHAT_ID", "")
 # Фильтры "Стук в дверь" (ТБ 0.5 в матче при 0:0)
 MIN_MINUTE = 15
 MAX_MINUTE = 35
-MIN_SHOTS_ON_TARGET = 3       # Выстрелы в цель
-MIN_TOTAL_SHOTS = 6           # Минимум ударов всего
+MIN_SHOTS_ON_TARGET = 1       # Выстрелы в цель
+MIN_TOTAL_SHOTS = 3           # Минимум ударов всего
 MIN_ACTIVITY_INDEX = 0.40     # Порог индекса активности
 
 STATE_FILE = "sent_matches.json"
@@ -41,6 +41,8 @@ LEAGUES = [
     "jpn.1", "kor.1", "aus.1", "sau.1", "chn.1", "ind.1", "idn.1",
     "fifa.friendly", "fifa.worldq.uefa", "fifa.worldq.conmebol"
 ]
+
+STOP_WORDS = {"fc", "cf", "sc", "ac", "afc", "united", "city", "town", "rovers", "athletic", "club", "sport", "real", "deportivo"}
 
 def load_state():
     default_state = {"matches": {}, "wins": 0, "losses": 0}
@@ -77,6 +79,25 @@ def send_telegram(text):
         )
     except Exception as e:
         print("Ошибка Telegram:", e)
+
+def extract_tokens(title):
+    clean = "".join(ch if ch.isalnum() or ch.isspace() else " " for ch in title.lower())
+    return {w for w in clean.split() if len(w) > 3 and w not in STOP_WORDS}
+
+def is_duplicate_match(title, seen_titles, seen_token_sets):
+    t_low = title.lower()
+    if t_low in seen_titles:
+        return True
+    tokens = extract_tokens(title)
+    if not tokens:
+        return False
+    for existing in seen_token_sets:
+        if len(tokens & existing) >= 1 and len(tokens) <= 4 and len(existing) <= 4:
+            if len(tokens & existing) >= min(2, len(tokens), len(existing)):
+                return True
+        if len(tokens & existing) >= 2:
+            return True
+    return False
 
 def get_stat_val(competitor, stat_names):
     for s in competitor.get("statistics", []):
@@ -136,7 +157,14 @@ def fetch_espn_events():
             url = f"https://{ESPN_HOST}/apis/site/v2/sports/soccer/{league}/scoreboard?dates={today_str}"
             res = requests.get(url, timeout=8)
             if res.status_code == 200:
-                return res.json().get("events") or []
+                data = res.json()
+                leagues_info = data.get("leagues") or []
+                l_name = leagues_info[0].get("name") if leagues_info and isinstance(leagues_info[0], dict) else ""
+                evs = data.get("events") or []
+                for ev in evs:
+                    if isinstance(ev, dict):
+                        ev["_espn_league"] = l_name or (ev.get("season") or {}).get("slug") or "Футбол"
+                return evs
         except Exception:
             pass
         return []
@@ -268,7 +296,8 @@ def main():
                 state_data["losses"] += 1
                 updated = True
 
-    seen_names = {(v.get("match") or "").lower() for v in matches_db.values() if isinstance(v, dict)}
+    seen_titles = {(v.get("match") or "").lower() for v in matches_db.values() if isinstance(v, dict)}
+    seen_token_sets = [extract_tokens(v.get("match") or "") for v in matches_db.values() if isinstance(v, dict)]
 
     # 2. Сканируем ESPN
     for event_id, ev in espn_events.items():
@@ -291,6 +320,12 @@ def main():
         if int(home.get("score") or 0) != 0 or int(away.get("score") or 0) != 0:
             continue
 
+        home_name = (home.get("team") or {}).get("shortDisplayName") or "Home"
+        away_name = (away.get("team") or {}).get("shortDisplayName") or "Away"
+        match_title = f"{home_name} - {away_name}"
+        if is_duplicate_match(match_title, seen_titles, seen_token_sets):
+            continue
+
         shots_on_target = get_stat_val(home, ["shotsOnTarget"]) + get_stat_val(away, ["shotsOnTarget"])
         total_shots = get_stat_val(home, ["totalShots"]) + get_stat_val(away, ["totalShots"])
         corners = get_stat_val(home, ["wonCorners"]) + get_stat_val(away, ["wonCorners"])
@@ -301,13 +336,10 @@ def main():
 
         activity_index = round((total_shots + shots_on_target * 2 + corners * 0.5) / max(elapsed, 1), 2)
         if shots_on_target >= MIN_SHOTS_ON_TARGET and total_shots >= MIN_TOTAL_SHOTS and activity_index >= MIN_ACTIVITY_INDEX:
-            league_name = (ev.get("season") or {}).get("slug") or "Футбол"
-            home_name = (home.get("team") or {}).get("shortDisplayName") or "Home"
-            away_name = (away.get("team") or {}).get("shortDisplayName") or "Away"
-            match_title = f"{home_name} - {away_name}"
-
+            league_name = ev.get("_espn_league") or "Футбол"
             matches_db[event_id] = {"status": "pending", "match": match_title}
-            seen_names.add(match_title.lower())
+            seen_titles.add(match_title.lower())
+            seen_token_sets.append(extract_tokens(match_title))
             updated = True
 
             msg = (
@@ -350,7 +382,7 @@ def main():
         home_name = home_comp.get("name") or "Home"
         away_name = away_comp.get("name") or "Away"
         match_title = f"{home_name} - {away_name}"
-        if match_title.lower() in seen_names:
+        if is_duplicate_match(match_title, seen_titles, seen_token_sets):
             continue
 
         stats = get_365_stats(raw_id)
@@ -368,7 +400,8 @@ def main():
         if activity_index >= MIN_ACTIVITY_INDEX:
             league_name = g.get("_comp_name") or "365Scores"
             matches_db[s365_id] = {"status": "pending", "match": match_title}
-            seen_names.add(match_title.lower())
+            seen_titles.add(match_title.lower())
+            seen_token_sets.append(extract_tokens(match_title))
             updated = True
 
             msg = (
