@@ -29,7 +29,7 @@
       "match": "Korabi Peshkopi - Kukesi"
     },
     "s365_4770204": {
-      "status": "pending",
+      "status": "win",
       "match": "Partizani - Af Elbasani"
     },
     "s365_4866887": {
@@ -37,6 +37,6 @@
       "match": "Hatta Club - Dubai United"
     }
   },
-  "wins": 7,
+  "wins": 8,
   "losses": 0
 }
