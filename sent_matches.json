@@ -61,7 +61,7 @@
       "match": "Alanyaspor - 1461 Trabzon"
     },
     "401896717": {
-      "status": "pending",
+      "status": "win",
       "match": "Olympiacos - AEK Athens"
     },
     "s365_4804820": {
@@ -69,6 +69,6 @@
       "match": "Zamalek SC - El Geish"
     }
   },
-  "wins": 15,
+  "wins": 16,
   "losses": 0
 }
