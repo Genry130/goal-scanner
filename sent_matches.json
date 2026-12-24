@@ -109,7 +109,7 @@
       "match": "Karbalaa - Diyala"
     },
     "s365_4919274": {
-      "status": "pending",
+      "status": "win",
       "match": "Kuwait SC - Fahaheel SC"
     },
     "s365_4886918": {
@@ -121,10 +121,10 @@
       "match": "Kiryat Malahi - Ironi Tiberias"
     },
     "s365_4886914": {
-      "status": "pending",
+      "status": "win",
       "match": "Maccabi Yavne - Maccabi Herzliya"
     }
   },
-  "wins": 26,
+  "wins": 28,
   "losses": 2
 }
