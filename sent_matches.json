@@ -97,7 +97,7 @@
       "match": "Goztepe - Corum FK"
     },
     "s365_4925597": {
-      "status": "pending",
+      "status": "win",
       "match": "Apejes Academy - Coton Sport Garoua"
     },
     "s365_4806913": {
@@ -109,6 +109,6 @@
       "match": "Karbalaa - Diyala"
     }
   },
-  "wins": 22,
+  "wins": 23,
   "losses": 2
 }
