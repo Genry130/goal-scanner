@@ -101,7 +101,7 @@
       "match": "Apejes Academy - Coton Sport Garoua"
     },
     "s365_4806913": {
-      "status": "pending",
+      "status": "win",
       "match": "Al Talaba Baghdad - Erbil FC"
     },
     "s365_4806911": {
@@ -125,6 +125,6 @@
       "match": "Maccabi Yavne - Maccabi Herzliya"
     }
   },
-  "wins": 25,
+  "wins": 26,
   "losses": 2
 }
