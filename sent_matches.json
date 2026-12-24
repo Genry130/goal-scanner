@@ -93,7 +93,7 @@
       "match": "Haras El Hodood - Maleyeit Kafr El Zayiat"
     },
     "s365_4906156": {
-      "status": "pending",
+      "status": "win",
       "match": "Goztepe - Corum FK"
     },
     "s365_4925597": {
@@ -109,6 +109,6 @@
       "match": "Karbalaa - Diyala"
     }
   },
-  "wins": 21,
+  "wins": 22,
   "losses": 2
 }
