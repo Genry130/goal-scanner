@@ -73,7 +73,7 @@
       "match": "Portimonense - Lusitania De Lourosa FC"
     },
     "s365_4741214": {
-      "status": "pending",
+      "status": "loss",
       "match": "Ross County - Montrose"
     },
     "s365_4741402": {
@@ -82,5 +82,5 @@
     }
   },
   "wins": 19,
-  "losses": 0
+  "losses": 1
 }
