@@ -113,7 +113,7 @@
       "match": "Kuwait SC - Fahaheel SC"
     },
     "s365_4886918": {
-      "status": "pending",
+      "status": "win",
       "match": "Hapoel Akko - Maccabi Ahi Nazeret"
     },
     "s365_4886924": {
@@ -125,6 +125,6 @@
       "match": "Maccabi Yavne - Maccabi Herzliya"
     }
   },
-  "wins": 28,
+  "wins": 29,
   "losses": 2
 }
