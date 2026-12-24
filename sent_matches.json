@@ -81,7 +81,7 @@
       "match": "Elgin City - Forfar Athletic"
     },
     "s365_4772958": {
-      "status": "pending",
+      "status": "win",
       "match": "El Entag El Harby - FC Masar"
     },
     "s365_4772954": {
@@ -93,6 +93,6 @@
       "match": "Haras El Hodood - Maleyeit Kafr El Zayiat"
     }
   },
-  "wins": 19,
+  "wins": 20,
   "losses": 1
 }
