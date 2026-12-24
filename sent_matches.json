@@ -85,7 +85,7 @@
       "match": "El Entag El Harby - FC Masar"
     },
     "s365_4772954": {
-      "status": "pending",
+      "status": "loss",
       "match": "La Viena Fc - Baladiyet El Mahallah"
     },
     "s365_4772957": {
@@ -98,5 +98,5 @@
     }
   },
   "wins": 21,
-  "losses": 1
+  "losses": 2
 }
