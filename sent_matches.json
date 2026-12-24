@@ -123,6 +123,10 @@
     "s365_4886914": {
       "status": "win",
       "match": "Maccabi Yavne - Maccabi Herzliya"
+    },
+    "s365_4804823": {
+      "status": "pending",
+      "match": "Ceramica Cleopatra - Al Ahly SC"
     }
   },
   "wins": 29,
