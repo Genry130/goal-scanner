@@ -117,10 +117,10 @@
       "match": "Hapoel Akko - Maccabi Ahi Nazeret"
     },
     "s365_4886924": {
-      "status": "pending",
+      "status": "win",
       "match": "Kiryat Malahi - Ironi Tiberias"
     }
   },
-  "wins": 24,
+  "wins": 25,
   "losses": 2
 }
