@@ -153,7 +153,7 @@
       "match": "CA Batna - Cr Beni Thour"
     },
     "s365_4925242": {
-      "status": "pending",
+      "status": "win",
       "match": "US Chaouia - Js Azazga"
     },
     "s365_4925244": {
@@ -169,6 +169,6 @@
       "match": "WA Tlemcen - Wa Mostaganem"
     }
   },
-  "wins": 38,
+  "wins": 39,
   "losses": 2
 }
