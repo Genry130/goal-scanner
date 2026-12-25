@@ -133,7 +133,7 @@
       "match": "PWD Sports Club - Bashundhara Kings"
     },
     "s365_4886922": {
-      "status": "pending",
+      "status": "win",
       "match": "Ironi Modiein - Hapoel Ramat Gan"
     },
     "s365_4772953": {
@@ -149,6 +149,6 @@
       "match": "Jazira Abu Dhabi - Al Dhafra"
     }
   },
-  "wins": 34,
+  "wins": 35,
   "losses": 2
 }
