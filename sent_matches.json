@@ -157,7 +157,7 @@
       "match": "US Chaouia - Js Azazga"
     },
     "s365_4925244": {
-      "status": "pending",
+      "status": "loss",
       "match": "Js Djidjel - MO Béjaïa"
     },
     "s365_4925249": {
@@ -170,5 +170,5 @@
     }
   },
   "wins": 39,
-  "losses": 2
+  "losses": 3
 }
