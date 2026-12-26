@@ -191,6 +191,14 @@
     "s365_4850760": {
       "status": "win",
       "match": "Al Khor - Al Rayyan"
+    },
+    "s365_4766192": {
+      "status": "pending",
+      "match": "Marine - Southport"
+    },
+    "s365_4766200": {
+      "status": "pending",
+      "match": "Chester - AFC Telford"
     }
   },
   "wins": 45,
