@@ -171,6 +171,10 @@
     "s365_4808648": {
       "status": "win",
       "match": "Bali United FC - Persebaya Surabaya"
+    },
+    "s365_4808647": {
+      "status": "pending",
+      "match": "Persijap Jepara - PSM Makassar"
     }
   },
   "wins": 40,
