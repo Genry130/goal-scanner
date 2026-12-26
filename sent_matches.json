@@ -181,10 +181,10 @@
       "match": "Thai Port FC - Uthai Thani"
     },
     "s365_4826861": {
-      "status": "pending",
+      "status": "win",
       "match": "Ho Chi Minh City - Truong Tuoi Dong Nai"
     }
   },
-  "wins": 40,
+  "wins": 41,
   "losses": 3
 }
