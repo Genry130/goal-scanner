@@ -225,7 +225,7 @@
       "match": "Slough - Maidenhead"
     },
     "401880069": {
-      "status": "pending",
+      "status": "win",
       "match": "QPR - Bristol City"
     },
     "401899478": {
@@ -233,6 +233,6 @@
       "match": "Avellino - Juve Stabia"
     }
   },
-  "wins": 54,
+  "wins": 55,
   "losses": 3
 }
