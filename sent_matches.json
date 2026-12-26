@@ -173,7 +173,7 @@
       "match": "Bali United FC - Persebaya Surabaya"
     },
     "s365_4808647": {
-      "status": "pending",
+      "status": "win",
       "match": "Persijap Jepara - PSM Makassar"
     },
     "s365_4777433": {
@@ -185,6 +185,6 @@
       "match": "Ho Chi Minh City - Truong Tuoi Dong Nai"
     }
   },
-  "wins": 41,
+  "wins": 42,
   "losses": 3
 }
