@@ -177,7 +177,7 @@
       "match": "Persijap Jepara - PSM Makassar"
     },
     "s365_4777433": {
-      "status": "pending",
+      "status": "win",
       "match": "Thai Port FC - Uthai Thani"
     },
     "s365_4826861": {
@@ -193,6 +193,6 @@
       "match": "Al Khor - Al Rayyan"
     }
   },
-  "wins": 44,
+  "wins": 45,
   "losses": 3
 }
