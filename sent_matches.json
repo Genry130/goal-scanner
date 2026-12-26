@@ -197,7 +197,7 @@
       "match": "Marine - Southport"
     },
     "s365_4766200": {
-      "status": "pending",
+      "status": "win",
       "match": "Chester - AFC Telford"
     },
     "401880076": {
@@ -229,6 +229,6 @@
       "match": "QPR - Bristol City"
     }
   },
-  "wins": 50,
+  "wins": 51,
   "losses": 3
 }
