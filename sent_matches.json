@@ -221,7 +221,7 @@
       "match": "Charlton - Southampton"
     },
     "s365_4766181": {
-      "status": "pending",
+      "status": "win",
       "match": "Slough - Maidenhead"
     },
     "401880069": {
@@ -229,6 +229,6 @@
       "match": "QPR - Bristol City"
     }
   },
-  "wins": 52,
+  "wins": 53,
   "losses": 3
 }
