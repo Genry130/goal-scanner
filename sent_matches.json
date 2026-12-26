@@ -205,7 +205,7 @@
       "match": "Blackburn - Birmingham"
     },
     "401878300": {
-      "status": "pending",
+      "status": "win",
       "match": "Falkirk - Dundee Utd"
     },
     "s365_4745946": {
@@ -229,6 +229,6 @@
       "match": "QPR - Bristol City"
     }
   },
-  "wins": 49,
+  "wins": 50,
   "losses": 3
 }
