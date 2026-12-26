@@ -233,7 +233,7 @@
       "match": "Avellino - Juve Stabia"
     },
     "s365_4908462": {
-      "status": "pending",
+      "status": "win",
       "match": "CR Belouizdad - Olympique Akbou"
     },
     "s365_4741936": {
@@ -241,6 +241,6 @@
       "match": "Hull City - Liverpool"
     }
   },
-  "wins": 56,
+  "wins": 57,
   "losses": 3
 }
