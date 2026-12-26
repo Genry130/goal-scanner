@@ -193,7 +193,7 @@
       "match": "Al Khor - Al Rayyan"
     },
     "s365_4766192": {
-      "status": "pending",
+      "status": "win",
       "match": "Marine - Southport"
     },
     "s365_4766200": {
@@ -215,8 +215,16 @@
     "s365_4895705": {
       "status": "pending",
       "match": "Al Ahli Manama - Riffa Club"
+    },
+    "s365_4745953": {
+      "status": "pending",
+      "match": "Charlton - Southampton"
+    },
+    "s365_4766181": {
+      "status": "pending",
+      "match": "Slough - Maidenhead"
     }
   },
-  "wins": 45,
+  "wins": 46,
   "losses": 3
 }
