@@ -213,7 +213,7 @@
       "match": "West Ham United - Norwich"
     },
     "s365_4895705": {
-      "status": "pending",
+      "status": "win",
       "match": "Al Ahli Manama - Riffa Club"
     },
     "s365_4745953": {
@@ -229,6 +229,6 @@
       "match": "QPR - Bristol City"
     }
   },
-  "wins": 46,
+  "wins": 47,
   "losses": 3
 }
