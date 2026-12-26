@@ -209,7 +209,7 @@
       "match": "Falkirk - Dundee Utd"
     },
     "s365_4745946": {
-      "status": "pending",
+      "status": "win",
       "match": "West Ham United - Norwich"
     },
     "s365_4895705": {
@@ -229,6 +229,6 @@
       "match": "QPR - Bristol City"
     }
   },
-  "wins": 47,
+  "wins": 48,
   "losses": 3
 }
