@@ -201,7 +201,7 @@
       "match": "Chester - AFC Telford"
     },
     "401880076": {
-      "status": "pending",
+      "status": "win",
       "match": "Blackburn - Birmingham"
     },
     "401878300": {
@@ -229,6 +229,6 @@
       "match": "QPR - Bristol City"
     }
   },
-  "wins": 51,
+  "wins": 52,
   "losses": 3
 }
