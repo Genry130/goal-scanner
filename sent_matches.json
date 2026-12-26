@@ -185,10 +185,10 @@
       "match": "Ho Chi Minh City - Truong Tuoi Dong Nai"
     },
     "s365_4765373": {
-      "status": "pending",
+      "status": "win",
       "match": "Aldershot Town - Woking"
     }
   },
-  "wins": 42,
+  "wins": 43,
   "losses": 3
 }
