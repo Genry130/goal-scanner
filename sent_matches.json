@@ -217,7 +217,7 @@
       "match": "Al Ahli Manama - Riffa Club"
     },
     "s365_4745953": {
-      "status": "pending",
+      "status": "win",
       "match": "Charlton - Southampton"
     },
     "s365_4766181": {
@@ -229,6 +229,6 @@
       "match": "QPR - Bristol City"
     }
   },
-  "wins": 48,
+  "wins": 49,
   "losses": 3
 }
