@@ -249,7 +249,7 @@
       "match": "Modena - Palermo"
     },
     "s365_4846849": {
-      "status": "pending",
+      "status": "win",
       "match": "Kelantan The Real Warriors Football Club - Melaka FC"
     },
     "s365_4850757": {
@@ -257,6 +257,6 @@
       "match": "Al Gharafa - Al-Ahli Doha"
     }
   },
-  "wins": 59,
+  "wins": 60,
   "losses": 3
 }
