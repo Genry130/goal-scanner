@@ -273,10 +273,10 @@
       "match": "Manchester United - Nottingham Forest"
     },
     "401899472": {
-      "status": "pending",
+      "status": "win",
       "match": "Sampdoria - Verona"
     }
   },
-  "wins": 65,
+  "wins": 66,
   "losses": 3
 }
