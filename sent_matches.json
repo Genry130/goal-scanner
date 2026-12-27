@@ -257,7 +257,7 @@
       "match": "Al Gharafa - Al-Ahli Doha"
     },
     "401899479": {
-      "status": "pending",
+      "status": "win",
       "match": "Arezzo - Vicenza"
     },
     "s365_4784239": {
@@ -269,6 +269,6 @@
       "match": "Dynamo Douala - Canon Yaounde"
     }
   },
-  "wins": 61,
+  "wins": 62,
   "losses": 3
 }
