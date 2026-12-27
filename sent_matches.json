@@ -261,7 +261,7 @@
       "match": "Arezzo - Vicenza"
     },
     "s365_4784239": {
-      "status": "pending",
+      "status": "win",
       "match": "Cremonese - Ascoli"
     },
     "s365_4876930": {
@@ -269,6 +269,6 @@
       "match": "Dynamo Douala - Canon Yaounde"
     }
   },
-  "wins": 63,
+  "wins": 64,
   "losses": 3
 }
