@@ -277,10 +277,10 @@
       "match": "Sampdoria - Verona"
     },
     "401892113": {
-      "status": "pending",
+      "status": "win",
       "match": "Sydney FC - Macarthur"
     }
   },
-  "wins": 66,
+  "wins": 67,
   "losses": 3
 }
