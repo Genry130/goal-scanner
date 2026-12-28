@@ -285,7 +285,7 @@
       "match": "Al-Jndal - Al Ula FC"
     },
     "s365_4863111": {
-      "status": "pending",
+      "status": "win",
       "match": "Ranchers Bees - Sporting Lagos"
     },
     "s365_4766176": {
@@ -293,6 +293,6 @@
       "match": "Bedford Town - King's Lynn"
     }
   },
-  "wins": 68,
+  "wins": 69,
   "losses": 3
 }
