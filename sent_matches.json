@@ -281,10 +281,10 @@
       "match": "Sydney FC - Macarthur"
     },
     "s365_4908532": {
-      "status": "pending",
+      "status": "win",
       "match": "Al-Jndal - Al Ula FC"
     }
   },
-  "wins": 67,
+  "wins": 68,
   "losses": 3
 }
