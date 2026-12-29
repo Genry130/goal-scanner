@@ -333,10 +333,10 @@
       "match": "Boro - Bolton"
     },
     "s365_4745940": {
-      "status": "pending",
+      "status": "win",
       "match": "Middlesbrough - Bolton"
     }
   },
-  "wins": 74,
+  "wins": 75,
   "losses": 4
 }
