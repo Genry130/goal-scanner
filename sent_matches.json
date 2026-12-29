@@ -329,7 +329,7 @@
       "match": "Sheffield Wed - Mansfield"
     },
     "401879673": {
-      "status": "pending",
+      "status": "win",
       "match": "Boro - Bolton"
     },
     "s365_4745940": {
@@ -337,6 +337,6 @@
       "match": "Middlesbrough - Bolton"
     }
   },
-  "wins": 75,
+  "wins": 76,
   "losses": 4
 }
