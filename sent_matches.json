@@ -305,7 +305,7 @@
       "match": "Modern Sport FC - Al Masry"
     },
     "401879667": {
-      "status": "pending",
+      "status": "win",
       "match": "West Brom - Preston"
     },
     "401880033": {
@@ -329,6 +329,6 @@
       "match": "Sheffield Wed - Mansfield"
     }
   },
-  "wins": 73,
+  "wins": 74,
   "losses": 4
 }
