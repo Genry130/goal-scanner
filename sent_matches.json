@@ -341,10 +341,10 @@
       "match": "Reading - Peterborough"
     },
     "s365_4745944": {
-      "status": "pending",
+      "status": "win",
       "match": "Birmingham - Cardiff"
     }
   },
-  "wins": 77,
+  "wins": 78,
   "losses": 4
 }
