@@ -325,7 +325,7 @@
       "match": "Grimsby - Oldham"
     },
     "401880030": {
-      "status": "pending",
+      "status": "win",
       "match": "Sheffield Wed - Mansfield"
     },
     "401879673": {
@@ -335,8 +335,12 @@
     "s365_4745940": {
       "status": "win",
       "match": "Middlesbrough - Bolton"
+    },
+    "401880026": {
+      "status": "pending",
+      "match": "Reading - Peterborough"
     }
   },
-  "wins": 76,
+  "wins": 77,
   "losses": 4
 }
