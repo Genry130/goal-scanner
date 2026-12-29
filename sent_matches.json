@@ -313,7 +313,7 @@
       "match": "Cambridge - Doncaster"
     },
     "401880682": {
-      "status": "pending",
+      "status": "win",
       "match": "Northampton - Cheltenham"
     },
     "401880678": {
@@ -345,6 +345,6 @@
       "match": "Birmingham - Cardiff"
     }
   },
-  "wins": 81,
+  "wins": 82,
   "losses": 4
 }
