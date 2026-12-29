@@ -301,7 +301,7 @@
       "match": "Al Wehda Mecca - Jeddah Club"
     },
     "s365_4804931": {
-      "status": "pending",
+      "status": "loss",
       "match": "Modern Sport FC - Al Masry"
     },
     "401879667": {
@@ -321,10 +321,10 @@
       "match": "Walsall - Chesterfield"
     },
     "s365_4747167": {
-      "status": "pending",
+      "status": "win",
       "match": "Grimsby - Oldham"
     }
   },
-  "wins": 72,
-  "losses": 3
+  "wins": 73,
+  "losses": 4
 }
