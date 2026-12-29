@@ -309,7 +309,7 @@
       "match": "West Brom - Preston"
     },
     "401880033": {
-      "status": "pending",
+      "status": "win",
       "match": "Cambridge - Doncaster"
     },
     "401880682": {
@@ -345,6 +345,6 @@
       "match": "Birmingham - Cardiff"
     }
   },
-  "wins": 80,
+  "wins": 81,
   "losses": 4
 }
