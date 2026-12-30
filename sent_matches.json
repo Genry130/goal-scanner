@@ -353,10 +353,10 @@
       "match": "Entebbe UPPC - Villa"
     },
     "s365_4757882": {
-      "status": "pending",
+      "status": "win",
       "match": "Benfica B - Sporting CP B"
     }
   },
-  "wins": 84,
+  "wins": 85,
   "losses": 4
 }
