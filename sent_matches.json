@@ -357,10 +357,10 @@
       "match": "Benfica B - Sporting CP B"
     },
     "401879194": {
-      "status": "pending",
+      "status": "win",
       "match": "Aston Villa - Liverpool"
     }
   },
-  "wins": 85,
+  "wins": 86,
   "losses": 4
 }
