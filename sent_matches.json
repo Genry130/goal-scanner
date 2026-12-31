@@ -373,7 +373,7 @@
       "match": "Pyramids - National Bank Of Egypt"
     },
     "s365_4923008": {
-      "status": "pending",
+      "status": "win",
       "match": "Naft Maysan - Karbalaa"
     },
     "s365_4848284": {
@@ -381,6 +381,6 @@
       "match": "Hapoel Tirat HaCarmel - Hapoel Migdal HaEmek"
     }
   },
-  "wins": 90,
+  "wins": 91,
   "losses": 4
 }
