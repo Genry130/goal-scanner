@@ -381,10 +381,10 @@
       "match": "Hapoel Tirat HaCarmel - Hapoel Migdal HaEmek"
     },
     "s365_4883094": {
-      "status": "pending",
+      "status": "loss",
       "match": "Cavalier FC - Mount Pleasant"
     }
   },
   "wins": 91,
-  "losses": 4
+  "losses": 5
 }
