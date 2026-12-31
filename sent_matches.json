@@ -369,10 +369,10 @@
       "match": "Airbus UK - Gap Connah's Quay"
     },
     "s365_4911804": {
-      "status": "pending",
+      "status": "win",
       "match": "Pyramids - National Bank Of Egypt"
     }
   },
-  "wins": 88,
+  "wins": 89,
   "losses": 4
 }
