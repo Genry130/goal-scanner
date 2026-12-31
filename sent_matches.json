@@ -361,7 +361,7 @@
       "match": "Aston Villa - Liverpool"
     },
     "s365_4758080": {
-      "status": "pending",
+      "status": "win",
       "match": "The New Saints - Holywell Town"
     },
     "s365_4758085": {
@@ -369,6 +369,6 @@
       "match": "Airbus UK - Gap Connah's Quay"
     }
   },
-  "wins": 86,
+  "wins": 87,
   "losses": 4
 }
