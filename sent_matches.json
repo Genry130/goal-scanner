@@ -397,7 +397,7 @@
       "match": "Boro - Preston"
     },
     "401880025": {
-      "status": "pending",
+      "status": "win",
       "match": "Wimbledon - Peterborough"
     },
     "s365_4745928": {
@@ -405,6 +405,6 @@
       "match": "Middlesbrough - Preston"
     }
   },
-  "wins": 95,
+  "wins": 96,
   "losses": 5
 }
