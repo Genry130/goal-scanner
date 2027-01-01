@@ -393,7 +393,7 @@
       "match": "Halaba Ketema - Awassa Kenema"
     },
     "401879661": {
-      "status": "pending",
+      "status": "win",
       "match": "Boro - Preston"
     },
     "401880025": {
@@ -401,10 +401,10 @@
       "match": "Wimbledon - Peterborough"
     },
     "s365_4745928": {
-      "status": "pending",
+      "status": "win",
       "match": "Middlesbrough - Preston"
     }
   },
-  "wins": 93,
+  "wins": 95,
   "losses": 5
 }
