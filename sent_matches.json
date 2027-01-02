@@ -425,7 +425,7 @@
       "match": "Nottm Forest - Fulham"
     },
     "401880016": {
-      "status": "pending",
+      "status": "win",
       "match": "Stockport - Burton Albion"
     },
     "s365_4766149": {
@@ -437,10 +437,10 @@
       "match": "Girona - CD Sabadell"
     },
     "s365_4741920": {
-      "status": "pending",
+      "status": "win",
       "match": "Arsenal - Ipswich"
     }
   },
-  "wins": 101,
+  "wins": 103,
   "losses": 5
 }
