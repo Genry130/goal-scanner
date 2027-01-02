@@ -449,7 +449,7 @@
       "match": "Unisport Bafang - Stade Renard"
     },
     "401876661": {
-      "status": "pending",
+      "status": "win",
       "match": "Dunkerque - Boulogne"
     },
     "401876658": {
@@ -457,6 +457,6 @@
       "match": "Montpellier - Guingamp"
     }
   },
-  "wins": 107,
+  "wins": 108,
   "losses": 5
 }
