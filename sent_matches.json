@@ -453,10 +453,10 @@
       "match": "Dunkerque - Boulogne"
     },
     "401876658": {
-      "status": "pending",
+      "status": "win",
       "match": "Montpellier - Guingamp"
     }
   },
-  "wins": 108,
+  "wins": 109,
   "losses": 5
 }
