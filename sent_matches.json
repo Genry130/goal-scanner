@@ -433,7 +433,7 @@
       "match": "Merthyr Town - Harborough Town"
     },
     "401883075": {
-      "status": "pending",
+      "status": "win",
       "match": "Girona - CD Sabadell"
     },
     "s365_4741920": {
@@ -441,6 +441,6 @@
       "match": "Arsenal - Ipswich"
     }
   },
-  "wins": 103,
+  "wins": 104,
   "losses": 5
 }
