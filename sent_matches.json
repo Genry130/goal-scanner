@@ -441,10 +441,10 @@
       "match": "Arsenal - Ipswich"
     },
     "s365_4799498": {
-      "status": "pending",
+      "status": "win",
       "match": "Savoia - Picerno"
     }
   },
-  "wins": 105,
+  "wins": 106,
   "losses": 5
 }
