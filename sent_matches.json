@@ -429,7 +429,7 @@
       "match": "Stockport - Burton Albion"
     },
     "s365_4766149": {
-      "status": "pending",
+      "status": "win",
       "match": "Merthyr Town - Harborough Town"
     },
     "401883075": {
@@ -437,6 +437,6 @@
       "match": "Girona - CD Sabadell"
     }
   },
-  "wins": 99,
+  "wins": 100,
   "losses": 5
 }
