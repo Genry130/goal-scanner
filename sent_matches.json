@@ -457,7 +457,7 @@
       "match": "Montpellier - Guingamp"
     },
     "s365_4735165": {
-      "status": "pending",
+      "status": "win",
       "match": "Troyes - Rennes"
     },
     "s365_4735166": {
@@ -465,6 +465,6 @@
       "match": "Toulouse - Angers"
     }
   },
-  "wins": 109,
+  "wins": 110,
   "losses": 5
 }
