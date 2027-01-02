@@ -405,10 +405,10 @@
       "match": "Middlesbrough - Preston"
     },
     "s365_4773496": {
-      "status": "pending",
+      "status": "win",
       "match": "Wellington Phoenix - Newcastle Jets FC"
     }
   },
-  "wins": 96,
+  "wins": 97,
   "losses": 5
 }
