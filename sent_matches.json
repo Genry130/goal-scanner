@@ -409,7 +409,7 @@
       "match": "Wellington Phoenix - Newcastle Jets FC"
     },
     "s365_4922197": {
-      "status": "pending",
+      "status": "win",
       "match": "Kitara Fc - URA SC"
     },
     "s365_4930258": {
@@ -417,6 +417,6 @@
       "match": "Namungo FC - Singida Black Stars SC"
     }
   },
-  "wins": 97,
+  "wins": 98,
   "losses": 5
 }
