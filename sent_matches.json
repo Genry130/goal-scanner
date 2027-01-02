@@ -455,6 +455,14 @@
     "401876658": {
       "status": "win",
       "match": "Montpellier - Guingamp"
+    },
+    "s365_4735165": {
+      "status": "pending",
+      "match": "Troyes - Rennes"
+    },
+    "s365_4735166": {
+      "status": "pending",
+      "match": "Toulouse - Angers"
     }
   },
   "wins": 109,
