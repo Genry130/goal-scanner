@@ -421,7 +421,7 @@
       "match": "Liverpool - Coventry"
     },
     "401879179": {
-      "status": "pending",
+      "status": "win",
       "match": "Nottm Forest - Fulham"
     },
     "401880016": {
@@ -441,6 +441,6 @@
       "match": "Arsenal - Ipswich"
     }
   },
-  "wins": 104,
+  "wins": 105,
   "losses": 5
 }
