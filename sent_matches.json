@@ -417,7 +417,7 @@
       "match": "Namungo FC - Singida Black Stars SC"
     },
     "401879181": {
-      "status": "pending",
+      "status": "win",
       "match": "Liverpool - Coventry"
     },
     "401879179": {
@@ -441,6 +441,6 @@
       "match": "Arsenal - Ipswich"
     }
   },
-  "wins": 100,
+  "wins": 101,
   "losses": 5
 }
