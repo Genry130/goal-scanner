@@ -445,10 +445,14 @@
       "match": "Savoia - Picerno"
     },
     "s365_4884870": {
-      "status": "pending",
+      "status": "win",
       "match": "Unisport Bafang - Stade Renard"
+    },
+    "401876661": {
+      "status": "pending",
+      "match": "Dunkerque - Boulogne"
     }
   },
-  "wins": 106,
+  "wins": 107,
   "losses": 5
 }
